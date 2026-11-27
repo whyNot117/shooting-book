@@ -1,0 +1,3 @@
+_deploy-log.txt
+*.tmp
+.DS_Store

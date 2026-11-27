@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五大射手生涯三分命中率曲线</title>
+<script src="../assets/vendor/echarts.min.js"></script>
+<style>
+:root{--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--base:#c3c2b7;--border:rgba(11,11,11,.10);--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4}
+@media (prefers-color-scheme: dark){:root{--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--base:#383835;--border:rgba(255,255,255,.10);--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:22px;margin:0 0 6px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 6px;line-height:1.7}
+.src{color:var(--muted);font-size:12px;margin:0}
+.toolbar{display:flex;gap:10px;align-items:center;margin:18px 0 10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;color:var(--ink2);padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--ink);color:var(--surface)}
+.toolbar .hint{color:var(--muted);font-size:12px}
+#chart{width:100%;height:540px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.cdn-warn{display:none;margin-top:12px;padding:12px 16px;border:1px solid var(--base);border-radius:10px;color:var(--ink2);font-size:13px;background:var(--surface)}
+details{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+summary{cursor:pointer;padding:12px 16px;font-size:14px;color:var(--ink2)}
+.tblbox{padding:0 16px 14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-top:1px solid var(--grid);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.note{font-size:12px;color:var(--muted);margin:14px 0 0;line-height:1.8}
+.back{margin-top:18px;font-size:13px}
+.back a{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>生涯三分命中率曲线：五名射手并览</h1>
+    <p class="sub">纵轴为常规赛三分命中率（3P%），横轴可在“年龄”与“生涯第 N 个赛季”之间切换。虚线为 40% 精英射手参考线：越常在其上方，说明射术越稳定。</p>
+    <p class="src">数据来源：Basketball Reference 逐赛季 Per Game 表（常规赛）。诺维茨基抓取于 2026-10-27，其余四人复核抓取于 2026-10-28。</p>
+  </header>
+  <div class="toolbar">
+    <div class="seg" id="seg">
+      <button id="btnAge" class="on">按年龄</button>
+      <button id="btnSeq">按赛季序号</button>
+    </div>
+    <span class="hint">点击图例可显示 / 隐藏对应球员</span>
+  </div>
+  <div id="chart"></div>
+  <div class="cdn-warn" id="cdnWarn">图表组件（ECharts）需联网从 CDN 加载：当前处于离线状态，联网后刷新本页即可显示。</div>
+  <details>
+    <summary>查看数据表（各年龄的三分命中率，%）</summary>
+    <div class="tblbox"><div id="tbl"></div></div>
+  </details>
+  <p class="note">注：伯德 1988-89 赛季仅出战 6 场且未出手三分，该赛季无 3P%，曲线在断点处不连接；库里 2019-20 赛季仅出战 5 场，24.5% 为极小样本。按赛季序号排列可对齐“生涯阶段”，按年龄排列则对齐“生理年龄”，两种视角各有用途。</p>
+  <p class="back"><a href="图表导航.html">返回图表导航</a></p>
+</div>
+<script>
+(function(){
+  if (typeof echarts === 'undefined'){ document.getElementById('cdnWarn').style.display='block'; return; }
+  var NAMES = ['库里','雷·阿伦','伯德','纳什','诺维茨基'];
+  var RAW = {
+    '库里':     {from:2009, age0:21, p3:[43.7,44.2,45.5,45.3,42.4,44.3,45.4,41.1,42.3,43.7,24.5,42.1,38.0,42.7,40.8,39.7,39.3]},
+    '雷·阿伦': {from:1996, age0:21, p3:[39.3,36.4,35.6,42.3,43.3,43.4,37.7,39.2,37.6,41.2,37.2,39.8,40.9,36.3,44.4,45.3,41.9,37.5]},
+    '伯德':     {from:1979, age0:23, p3:[40.6,27.0,21.2,28.6,24.7,42.7,42.3,40.0,41.4,null,33.3,38.9,40.6]},
+    '纳什':     {from:1996, age0:22, p3:[41.8,41.5,37.4,40.3,40.6,45.5,41.3,40.5,43.1,43.9,45.5,47.0,43.9,42.6,39.5,39.0,43.8,33.3]},
+    '诺维茨基': {from:1998, age0:20, p3:[20.6,37.9,38.7,39.7,37.9,34.1,39.9,40.6,41.6,35.9,35.9,42.1,39.3,36.8,41.4,39.8,38.0,36.8,37.8,40.9,31.2]}
+  };
+  function seasonLabel(y){ var n=(y+1)%100; return y+'-'+(n<10?'0'+n:n); }
+  var PLAYERS = NAMES.map(function(n,i){
+    var r = RAW[n], pts = [];
+    for (var k=0;k<r.p3.length;k++){
+      pts.push({season:seasonLabel(r.from+k), age:r.age0+k, seq:k+1, p3:r.p3[k]});
+    }
+    return {name:n, slot:'s'+(i+1), pts:pts};
+  });
+  var mode = 'age';
+  var chart = echarts.init(document.getElementById('chart'));
+  function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function render(){
+    var ink2=css('--ink2'), muted=css('--muted'), grid=css('--grid'), base=css('--base'), surface=css('--surface');
+    var series = PLAYERS.map(function(p){
+      var data = p.pts.map(function(d){
+        var x = mode==='age' ? d.age : d.seq;
+        return {value:[x, d.p3], season:d.season, age:d.age};
+      });
+      return {
+        name:p.name, type:'line', showSymbol:false, smooth:false,
+        lineStyle:{width:2, color:css('--'+p.slot)},
+        itemStyle:{color:css('--'+p.slot)},
+        emphasis:{focus:'series', lineStyle:{width:3}},
+        endLabel:{show:true, formatter:p.name, color:ink2, fontSize:12, distance:6},
+        data:data
+      };
+    });
+    series.push({
+      name:'基准40', type:'line', data:[], silent:true,
+      markLine:{
+        symbol:'none', silent:true,
+        lineStyle:{type:'dashed', color:base, width:1},
+        label:{formatter:'40% 精英线', color:muted, fontSize:11, position:'insideEndTop'},
+        data:[{yAxis:40}]
+      }
+    });
+    chart.setOption({
+      animationDuration:400,
+      backgroundColor:'transparent',
+      color:PLAYERS.map(function(p){return css('--'+p.slot);}),
+      grid:{left:48, right:120, top:44, bottom:44},
+      legend:{top:8, left:8, icon:'roundRect', itemWidth:18, itemHeight:9, itemGap:28, padding:[6,10,6,6],
+        textStyle:{color:ink2, fontSize:13, fontFamily:'"Microsoft YaHei","Segoe UI",system-ui,sans-serif'},
+        data:NAMES},
+      tooltip:{
+        trigger:'axis', snap:true,
+        axisPointer:{type:'line', lineStyle:{color:base}},
+        backgroundColor:surface, borderColor:base, borderWidth:1,
+        textStyle:{color:css('--ink'), fontSize:12},
+        formatter:function(params){
+          if(!params.length) return '';
+          var head = mode==='age' ? ('年龄 '+params[0].axisValue+' 岁') : ('生涯第 '+params[0].axisValue+' 个赛季');
+          var lines = params.filter(function(p){return p.seriesName!=='基准40';}).map(function(p){
+            var v=p.value[1];
+            return p.marker+' '+p.seriesName+'（'+p.data.season+'）'+(v===null||v===undefined?'未出手三分':v.toFixed(1)+'%');
+          });
+          return '<b>'+head+'</b><br>'+lines.join('<br>');
+        }
+      },
+      xAxis:{
+        type:'value', min:mode==='age'?19:0, max:mode==='age'?41:22,
+        interval:mode==='age'?2:2,
+        name:mode==='age'?'年龄（岁）':'生涯第 N 个赛季',
+        nameTextStyle:{color:muted, fontSize:11},
+        axisLine:{show:true, lineStyle:{color:base}},
+        axisTick:{show:false},
+        axisLabel:{color:muted, fontSize:12},
+        splitLine:{show:false}
+      },
+      yAxis:{
+        type:'value', min:20, max:50, interval:5,
+        name:'三分命中率（%）',
+        nameTextStyle:{color:muted, fontSize:11, align:'left'},
+        axisLine:{show:false}, axisTick:{show:false},
+        axisLabel:{color:muted, fontSize:12, formatter:'{value}%'},
+        splitLine:{lineStyle:{color:grid}}
+      },
+      series:series
+    }, true);
+  }
+  render();
+  window.addEventListener('resize', function(){ chart.resize(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ render(); });
+  document.getElementById('btnAge').onclick=function(){ setMode('age'); };
+  document.getElementById('btnSeq').onclick=function(){ setMode('seq'); };
+  function setMode(m){
+    if(mode===m) return; mode=m;
+    document.getElementById('btnAge').className = m==='age'?'on':'';
+    document.getElementById('btnSeq').className = m==='seq'?'on':'';
+    render();
+  }
+  // 数据表
+  var html='<table><thead><tr><th>年龄</th>';
+  PLAYERS.forEach(function(p){ html+='<th>'+p.name+'</th>'; });
+  html+='</tr></thead><tbody>';
+  for(var a=20;a<=40;a++){
+    html+='<tr><td>'+a+' 岁</td>';
+    PLAYERS.forEach(function(p){
+      var hit=null;
+      p.pts.forEach(function(d){ if(d.age===a) hit=d; });
+      html+='<td>'+(hit?(hit.p3===null?'未出手':hit.p3.toFixed(1)+'<br><span style="color:var(--muted);font-size:11px">'+hit.season+'</span>'):'')+'</td>';
+    });
+    html+='</tr>';
+  }
+  html+='</tbody></table>';
+  document.getElementById('tbl').innerHTML=html;
+})();
+</script>
+</body>
+</html>

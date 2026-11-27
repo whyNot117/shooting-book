@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附录A·量化数据速查 · 投篮研究资料库</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/vendor/marked.min.js"></script>
+</head><body>
+<div class="backdrop" onclick="toggleNav()"></div><nav class="sidebar" id="sidebar"><div class="brand-row"><div class="brand">🏀 从脚下到手尖</div><button class="nav-close" onclick="toggleNav()" aria-label="关闭目录">✕</button></div>
+  <div class="nav-search"><input id="q" type="search" placeholder="搜索全书（如：压腕）" autocomplete="off" aria-label="站内搜索"><div id="q-results" class="q-results"></div></div>
+  <a class="nav-home" href="../index.html">🏠 封面与目录</a>
+  
+    <div class="nav-group">正文 · 共 11 章</div>
+    <a class="nav-item" href="b01.html">第 1 章 · 为什么你投不准</a>
+<a class="nav-item" href="b02.html">第 2 章 · 站对再投</a>
+<a class="nav-item" href="b03.html">第 3 章 · 力量从地上来</a>
+<a class="nav-item" href="b04.html">第 4 章 · 手上的事</a>
+<a class="nav-item" href="b05.html">第 5 章 · 肘、辅助手与力线</a>
+<a class="nav-item" href="b06.html">第 6 章 · 连成一条鞭子</a>
+<a class="nav-item" href="b07.html">第 7 章 · 一段式与两段式</a>
+<a class="nav-item" href="b08.html">第 8 章 · 对症下药</a>
+<a class="nav-item" href="b09.html">第 9 章 · 练什么、怎么练</a>
+<a class="nav-item" href="b10.html">第 10 章 · 用尺子看球星</a>
+<a class="nav-item" href="b11.html">第 11 章 · 真人改造实录</a>
+    
+
+    <div class="nav-group">附录</div>
+    <a class="nav-item active" href="b12.html">附录A·量化数据速查</a>
+<a class="nav-item" href="b13.html">附录B·科学研究怎么说</a>
+<a class="nav-item" href="b14.html">附录C·参考文献与语料说明</a>
+    <a class="nav-item" href="charts.html">📊 交互图表中心</a>
+  <div class="nav-foot">从脚下到手尖 · 通俗读本<br>内容源: WaveBall 语料 + 文献综述</div></nav>
+  <button class="menu-btn" onclick="toggleNav()">☰ 目录</button>
+<main class="content"><div class="crumb">附录 / 附录A·量化数据速查</div>
+<div id="md-src" style="display:none"># 附录A·量化数据速查
+
+这一页把全书散落的数字集中到一处，训练前后翻出来对照：出手快不快、弧度够不够、力量从哪来。但数字有成色之分：除一处纯几何推算外，这里的数字全部来自博主口播和他引用的 ESPN、ShotLab、球员采访等行业口径，不是同行评议结论。先分清成色，再用数字。
+
+## 先看证据等级警示
+
+这些数字来自抖音博主「篮球 WaveBall」的口播，以及他引用的 ESPN 分析、ShotLab 设备读数、球员赛后采访，统称博主/行业口径（博主口径）；同行评审（论文发表前经同领域专家审查把关）的结论放在附录B。两套数据交叉阅读、不要混用：博主口径讲球场上实际测到了什么，学术口径讲哪些结论经得起检验。括号里的日期是来源视频发布日期；下文那笔篮筐与球的几何账不依赖任何人的立场，单独标出。
+
+## 出手速度带：一张用时对照表
+
+语料里说的「出手速度」是用时间来量的：出手用时，指你拿到球到球离手的那段时间。这张表当参照系用——找到和自己最接近的一行，看自己落在哪条带上。
+
+| 对象 | 出手用时 | 日期 |
+|---|---|---|
+| 库里 | 约 0.4s（ESPN 口径）；另有 0.3-0.4s 的表述 | 2026-10-28 / 2022-12-15 |
+| 汤普森 | 约 0.5s | 2025-03-22 |
+| NBA 平均 | 约 0.6s | 2026-10-28 |
+| 袁帅（国内顶级射手） | 约 0.7s | 2025-03-22 |
+| 程鑫凯 | 0.4-0.5s | 2022-12-15 |
+| 追梦格林 | 0.8-0.9s | 2022-12-15 |
+| 国内球员典型 | 约 0.9s | 2026-10-28 |
+| 孟铎（矫正后） | 0.9s → 0.6s | 2026-10-28 |
+
+孟铎的 0.9s 到 0.6s，是在四轮干预里改出来的（2026-10-28），全程见下文 ShotLab 一节。
+
+## 出手角度与弧度
+
+先分清两个角：入筐角度（入射角），指球下落钻筐那一刻飞行方向与水平面的夹角，教练说的「弧度」多半指它；出手角度，指球刚离手时的仰角。两者不是一回事。
+
+几何下限（推算口径）：篮筐内径 45.72 cm、篮球直径约 24.6 cm，球斜着下落时，从球的路线看过去筐口是被压扁的椭圆——入射角低于约 32.7°，开口比球还小，球在几何上不可能入筐。这是算出来的几何事实，不是测量值。
+
+这张表收语料里的角度数字，用法：把「入筐 45° 往上、离下限远一点」当底线参照，其余当个案看。
+
+| 结论 | 数据 | 日期 |
+|---|---|---|
+| 入筐角度从 45° 提到 55°（ESPN 对库里的分析） | 进球概率提高 19% | 2026-10-28 |
+| 库里脚尖到头部倾角每提升 1° | 出手高度约上升 7cm | 2025-03-22 |
+| 库里出手角度 / 重心线与地面夹角（略后仰） | 50-55° / 约 95° | 2022-12-15 |
+| 汤普森大伤后三分平均出手角度 | 46°（2017-19）→ 41° | 2022-05-11 |
+| 蹬地同步起球，对比先举球再蹬地 | 快 0.2-0.3 秒 | 2025-03-22 |
+
+汤普森的角度为什么下降？语料把它放在两次大伤后的连锁变化里——肌肉萎缩、肌腱弹性衰减、屈膝屈髋幅度被迫加大，完整链条见第 10 章他的一节。
+
+## 下肢占比与几个发力数字
+
+头一条最重要：投篮力量约 60% 来自下肢（博主口径，2025-02-14 / 2025-03-19）。动力链——力量从脚蹬地开始，经腿、髋、躯干、肩、肘传到手腕，像接力棒一节节传上去——里，腿这一段占大头。
+
+这张表收其余发力数字。当你的体感和数字对不上，先回头查自己的结构，别急着怀疑数字。
+
+| 结论 | 数据 | 日期 |
+|---|---|---|
+| 灵长类投掷的能量传递效率；人类协同发力可提升（博主口径） | &lt;30%；30% 以上 | 2025-04-05 |
+| 库里全脚掌发力占比 47% 时 / 前脚掌占比 53% 时（赛后采访口径） | 命中率 12% / 88% | 2022-01-29 |
+| 快速与慢速 SSC 的触地时间分界；排球扣球 / 短跑对照（博主口径） | 0.2s；0.3-0.36s / 0.1-0.11s | 2022-11-17 |
+| 库里的手腕角速度（博主口径） | 可达 3000 度/秒 | 2022-02-20 |
+
+SSC（触地即弹）：脚一沾地就弹起来，肌肉和筋膜像弹簧一样先被拉长再回弹，触地短于 0.2 秒算快速一段。
+
+弹震训练（以跳跃、快速蹬伸这类爆发动作为主的训练）的剂量，照抄语料、别自行加量：入门 3×30 组、总量 300-500 次；进阶与高阶 25 次/组、共 100-200 次；每周不超过 2 次，坚持 12 周以上见效（博主口径，2023-01-12）。
+
+## 六种力学模型：同样一颗球，六种出力法
+
+博主把投进一颗三分所需的力按斜抛运动拆成水平、垂直两份（博主口径，2022-12-29），基准是水平 10N + 垂直 10N、球速 2m/s（N 即牛顿，力的单位）。这张表看「借力」怎么量化：上肢要独自扛多少，取决于你怎么用腿、怎么跳。
+
+| 模型 | 上肢要出的力 | 特点 |
+|---|---|---|
+| 站投（不起跳） | 10N 水平 + 10N 垂直 | 对普通人三分太难；罚球线距离够用 |
+| 库里向上投（起跳带 1m/s 向上的速度） | 5N 垂直 + 10N 水平 | 借起跳的垂直力省力，出手快 |
+| 罗斯下坠投（下落阶段出手） | 15N 垂直 + 10N 水平 | 加重上肢负担 |
+| 威少「僵尸跳投」（最高点停顿后出手） | 10N + 10N | 中近距离稳定，三分远投易手型变形、三不沾 |
+| 以赛亚·托马斯前跳（前跳 1m/s、最高点出手） | 5N 水平 + 10N 垂直 | 前跳分担水平力 |
+| 科沃尔漂移投（起跳过程中出手） | 各 5N | 最省力最稳，NBA 历史前十投手 |
+
+## ShotLab 15 要素：孟铎从 59 分到 97 分
+
+ShotLab 是投篮实验室的智能检测设备，一次投篮按 15 个要素打出综合评分，这类系统在美国职业球员训练中已应用十余年（2026-10-28）。这张表是孟铎四轮实测，用法：看每一轮改了什么、分数怎么跟着动。
+
+| 轮次 | 当轮干预 | 最低分 | 最高分 | 出手用时 |
+|---|---|---|---|---|
+| 第一轮 | 基线测试 | 59 | — | 0.9s |
+| 第二轮 | 加强下肢蹬伸意识 | 64 | — | — |
+| 第三轮 | 实战全力跳投模式 | 74 | — | 0.8-1.0s |
+| 第四轮 | 蹬地与起球同步的上下肢协同 | 84 | 97 | 0.6s，入筐角度 +10° |
+
+## 其他量化对照
+
+最后一张表是杂项集：这些数字背后的故事正文里大多讲过（张伟丽见第 3 章，球星见第 10 章，学员案例见第 11 章），这里只留数字，方便引用时查。
+
+| 案例 | 数据 | 日期 |
+|---|---|---|
+| 李添荣（CBA 三分王） | 常规赛三分 46.7% → 季后赛 28.6% | 2026-10-28 |
+| 张予辰（U17） | 7 场投篮命中率 32.3%、三分 29.2%；向右移动的所有投篮仅命中 1 球（还是停下调整后的原地投篮） | 2026-04-16、2026-10-04 |
+| 库里（重庆现场） | 当日真实命中率 68%（脚掌发力数据见上表） | 2022-01-29 |
+| 乔冠/周楷恒 | 静态三分大赛 15 投 8 中（对照孟博龙 15 投 12 中）；接近职业级防守下多次跳投未中 | 2025-03-30 |
+| 保罗 | 赛季中投出手数、命中数全联盟第一，命中率 52.3% | 2021-08-07 |
+| 爱德华兹、利拉德 | 爱德华兹单季 320 记三分（命中率 39.4%）；利拉德单季 54 记超远三分，NBA 历史最多 | 2025-05-02 / 2021-08-30 |
+| 张伟丽 | 筋膜训练后 1 分钟 5 次后手拳：最高 440→563 磅、平均 374→486 磅（+30%） | 2022-10-17 |
+
+张伟丽不是篮球案例，是博主用筋膜（肌肉外层那层有弹性的组织）训练对爆发力的作用做的佐证。
+
+## 本章要点
+
+- 本附录数字全部是博主/行业口径（ESPN 分析、ShotLab 设备、赛后采访），不是同行评议结论；与附录B 的学术数据分开读、不混用。
+- 三个最常用参照：出手用时 0.4s—0.9s 的速度带；入射角约 32.7° 的几何下限，入筐角度 45°→55° 进球概率提高 19%（ESPN 口径）；力量约 60% 来自下肢（博主口径）。
+- 数字用来自照，不用来攀比：先留下自己的基线，再改结构，让分数替你说话。
+
+下一章预告：附录B——这些数字背后，科学研究实际支持了什么。
+</div>
+<article class="md-body" id="rendered"><p>正在渲染…</p></article>
+<div class="page-nav">
+  <a class="pn-a pn-prev" href="b11.html"><span class="pn-lab">上一篇</span><span class="pn-t">第 11 章 · 真人改造实录</span></a>
+  <a class="pn-a pn-next" href="b13.html"><span class="pn-lab">下一篇</span><span class="pn-t">附录 · 附录B·科学研究怎么说</span></a>
+</div>
+</main>
+<script>
+const LINKS = {"README.md":"../index.html","01-技术原理/投篮生物力学总论.md":"bio.html","01-技术原理/一段式vs两段式vs颠投.md":"chain.html","01-技术原理/瞄准与心理机制.md":"aim.html","02-训练方法/基本功训练体系.md":"train.html","02-训练方法/进阶训练模块.md":"train.html","02-训练方法/教学指导手册.md":"train.html","02-训练方法/身体能力与个体限制.md":"train.html","02-训练方法/素材-我的训练笔记.md":"train.html","03-文献综述/投篮科学研究综述.md":"review.html","03-文献综述/参考文献列表.md":"refs.html","04-球员数据分析/射手档案-库里.md":"curry.html","04-球员数据分析/射手档案-雷阿伦.md":"allen.html","04-球员数据分析/射手档案-伯德.md":"bird.html","04-球员数据分析/射手档案-纳什.md":"nash.html","04-球员数据分析/射手档案-诺维茨基.md":"dirk.html","04-球员数据分析/数据与技术理论对照.md":"xcheck.html","05-WaveBall教学总结/视频文案汇总库.md":"../index.html","05-WaveBall教学总结/WaveBall方法论综述.md":"xcheck.html"};
+const raw = document.getElementById('md-src').textContent;
+let html = marked.parse(raw, {});
+html = html.replace(/<\/?del>/g, ''); // 本书不用删除线：剥掉 ~ 触发的 <del> 标签，文字保留
+// 纯日期括注（YYYY-MM-DD，可多值）→ 引用角标；含其他文字的括注保持原样
+html = html.replace(/（(\d{4}-\d{2}-\d{2}(?:\s*[/、]\s*\d{4}-\d{2}-\d{2})*)）/g, function(m, d){ return '<sup class="cite" title="来源视频发布日期">' + d + '</sup>'; });
+document.getElementById('rendered').innerHTML = html;
+// 重写站内相对链接
+document.querySelectorAll('#rendered a').forEach(a => {
+  const h = a.getAttribute('href') || '';
+  if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; return; }
+  if (h.endsWith('.html')) return;
+  const clean = h.replace(/^\.\.\//, '').replace(/^\//, '');
+  for (const [k, v] of Object.entries(LINKS)) {
+    if (clean === k || clean.endsWith('/' + k) || h.endsWith(k)) { a.href = v; return; }
+  }
+  if (h.endsWith('.html') || /图表\//.test(h)) return;
+  a.href = '#'; a.title = '该链接指向原始md文档: ' + h; a.classList.add('dead-link');
+});
+// 表格包裹滚动容器
+document.querySelectorAll('#rendered table').forEach(t => {
+  const w = document.createElement('div'); w.className = 'table-wrap';
+  t.parentNode.insertBefore(w, t); w.appendChild(t);
+});
+
+function toggleNav(){
+  var sb = document.getElementById('sidebar');
+  sb.classList.toggle('open');
+  document.body.classList.toggle('nav-open');
+}
+(function(){
+  var inp = document.getElementById('q'); if (!inp) return;
+  var box = document.getElementById('q-results');
+  var tm = null;
+  function escx(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function run(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    if (!window.__SEARCH_INDEX__) {
+      box.innerHTML = '<div class="q-item q-muted">索引加载中…</div>'; box.style.display = 'block';
+      var s = document.createElement('script');
+      s.src = '../assets/search-index.js';
+      s.onload = function(){ run(); };
+      s.onerror = function(){ box.innerHTML = '<div class="q-item q-muted">索引加载失败</div>'; };
+      document.head.appendChild(s);
+      return;
+    }
+    var idx = window.__SEARCH_INDEX__, hits = [];
+    for (var i = 0; i < idx.length; i++) {
+      var p = idx[i];
+      var hay = (p.title + ' ' + p.desc + ' ' + p.text).toLowerCase();
+      var n = 0, at = hay.indexOf(q);
+      while (at !== -1 && n < 60) { n++; at = hay.indexOf(q, at + q.length); }
+      if (n) hits.push({ p: p, n: n });
+    }
+    hits.sort(function(a,b){ return b.n - a.n; });
+    box.innerHTML = hits.slice(0, 8).map(function(h){
+      var p = h.p, t = p.text.toLowerCase(), at2 = t.indexOf(q);
+      var snip = at2 >= 0 ? p.text.substr(Math.max(0, at2 - 18), 60) : p.desc;
+      snip = escx(snip.replace(/\s+/g, ' '));
+      return '<a class="q-item" href="' + (p.id === 'home' ? '../index.html' : p.id + '.html') + '"><b>' + escx(p.title) + '</b> <span class="q-cnt">' + h.n + '处</span><br><span class="q-snip">' + snip + '</span></a>';
+    }).join('') || '<div class="q-item q-muted">无结果</div>';
+    box.style.display = 'block';
+  }
+  inp.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(run, 180); });
+  document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('.nav-search')) { box.style.display = 'none'; } });
+})();
+</script></body></html>

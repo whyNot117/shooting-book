@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生涯效率对比：FG% / 3P% / FT% / eFG%</title>
+<script src="../assets/vendor/echarts.min.js"></script>
+<style>
+:root{--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--base:#c3c2b7;--border:rgba(11,11,11,.10);--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4}
+@media (prefers-color-scheme: dark){:root{--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--base:#383835;--border:rgba(255,255,255,.10);--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:22px;margin:0 0 6px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 6px;line-height:1.7}
+.src{color:var(--muted);font-size:12px;margin:0}
+#chart{width:100%;height:520px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-top:18px}
+.cdn-warn{display:none;margin-top:12px;padding:12px 16px;border:1px solid var(--base);border-radius:10px;color:var(--ink2);font-size:13px;background:var(--surface)}
+details{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+summary{cursor:pointer;padding:12px 16px;font-size:14px;color:var(--ink2)}
+.tblbox{padding:0 16px 14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-top:1px solid var(--grid);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.note{font-size:12px;color:var(--muted);margin:14px 0 0;line-height:1.8}
+.back{margin-top:18px;font-size:13px}
+.back a{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>生涯效率对比：FG% / 3P% / FT% / eFG%</h1>
+    <p class="sub">四个指标分组对比五人生涯常规赛表现：投篮命中率 FG%、三分命中率 3P%、罚球命中率 FT%、有效命中率 eFG%。看同一指标内五根柱子的相对高低，也可横向看单人四项的“指纹”（如伯德 FG% 最高、三分出手少；库里 eFG% 遥遥领先）。</p>
+    <p class="src">数据来源：Basketball Reference 生涯统计（Career 行，常规赛）。诺维茨基抓取于 2026-10-27，其余四人复核抓取于 2026-10-28。</p>
+  </header>
+  <div id="chart"></div>
+  <div class="cdn-warn" id="cdnWarn">图表组件（ECharts）需联网从 CDN 加载：当前处于离线状态，联网后刷新本页即可显示。</div>
+  <details>
+    <summary>查看数据表（生涯四项效率 + 场均三分）</summary>
+    <div class="tblbox" id="tbl"></div>
+  </details>
+  <p class="note">注：eFG%（有效命中率）=（命中数 + 0.5 × 三分命中数）/ 出手数，把每次三分按 1.5 次出手折算，用于跨打法比较得分效率；纳什、库里凭借高三分效率在 eFG% 上超越传统内线打法的伯德。FG% 不做三分加成，故对大量外线出手的射手偏低，属正常现象。</p>
+  <p class="back"><a href="图表导航.html">返回图表导航</a></p>
+</div>
+<script>
+(function(){
+  if (typeof echarts === 'undefined'){ document.getElementById('cdnWarn').style.display='block'; return; }
+  var P = [
+    {name:'库里',     slot:'s1', fg:47.1, p3:42.2, ft:91.2, efg:58.2, pm:4.0},
+    {name:'雷·阿伦', slot:'s2', fg:45.2, p3:40.0, ft:89.4, efg:53.0, pm:2.3},
+    {name:'伯德',     slot:'s3', fg:49.6, p3:37.6, ft:88.6, efg:51.4, pm:0.7},
+    {name:'纳什',     slot:'s4', fg:49.0, p3:42.8, ft:90.4, efg:55.6, pm:1.4},
+    {name:'诺维茨基', slot:'s5', fg:47.1, p3:38.0, ft:87.9, efg:51.2, pm:1.3}
+  ];
+  var CATS = ['投篮命中率 FG%','三分命中率 3P%','罚球命中率 FT%','有效命中率 eFG%'];
+  var chart = echarts.init(document.getElementById('chart'));
+  function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function render(){
+    var ink2=css('--ink2'), muted=css('--muted'), grid=css('--grid'), base=css('--base'), surface=css('--surface');
+    var series = P.map(function(p){
+      return {
+        name:p.name, type:'bar',
+        barGap:'25%', barCategoryGap:'35%',
+        itemStyle:{color:css('--'+p.slot), borderColor:surface, borderWidth:1, borderRadius:[4,4,0,0]},
+        emphasis:{focus:'series'},
+        data:[p.fg, p.p3, p.ft, p.efg]
+      };
+    });
+    chart.setOption({
+      animationDuration:400,
+      backgroundColor:'transparent',
+      grid:{left:52, right:24, top:44, bottom:48},
+      legend:{top:8, left:8, icon:'roundRect', itemWidth:18, itemHeight:9, itemGap:28, padding:[6,10,6,6],
+        textStyle:{color:ink2, fontSize:13, fontFamily:'"Microsoft YaHei","Segoe UI",system-ui,sans-serif'}},
+      tooltip:{
+        trigger:'axis',
+        axisPointer:{type:'shadow', shadowStyle:{color:css('--grid')}},
+        backgroundColor:surface, borderColor:base, borderWidth:1,
+        textStyle:{color:css('--ink'), fontSize:12},
+        valueFormatter:function(v){ return v==null?'—':v.toFixed(1)+'%'; }
+      },
+      xAxis:{
+        type:'category', data:CATS,
+        nameLocation:'middle', nameGap:34,
+        axisLine:{show:true, lineStyle:{color:base}},
+        axisTick:{show:false},
+        axisLabel:{color:ink2, fontSize:12, interval:0}
+      },
+      yAxis:{
+        type:'value', min:0, max:70, interval:10,
+        name:'命中率（%）',
+        nameTextStyle:{color:muted, fontSize:11, align:'left'},
+        axisLine:{show:false}, axisTick:{show:false},
+        axisLabel:{color:muted, fontSize:12, formatter:'{value}%'},
+        splitLine:{lineStyle:{color:grid}}
+      },
+      series:series
+    }, true);
+  }
+  render();
+  window.addEventListener('resize', function(){ chart.resize(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ render(); });
+  var html='<table><thead><tr><th>球员</th><th>FG%</th><th>3P%</th><th>FT%</th><th>eFG%</th><th>场均 3PM（个）</th></tr></thead><tbody>';
+  P.forEach(function(p){
+    html+='<tr><td>'+p.name+'</td><td>'+p.fg.toFixed(1)+'%</td><td>'+p.p3.toFixed(1)+'%</td><td>'+p.ft.toFixed(1)+'%</td><td>'+p.efg.toFixed(1)+'%</td><td>'+p.pm.toFixed(1)+'</td></tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById('tbl').innerHTML=html;
+})();
+</script>
+</body>
+</html>

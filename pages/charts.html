@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>交互图表中心 · 投篮研究资料库</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/vendor/marked.min.js"></script>
+</head><body>
+<div class="backdrop" onclick="toggleNav()"></div><nav class="sidebar" id="sidebar"><div class="brand-row"><div class="brand">🏀 从脚下到手尖</div><button class="nav-close" onclick="toggleNav()" aria-label="关闭目录">✕</button></div>
+  <div class="nav-search"><input id="q" type="search" placeholder="搜索全书（如：压腕）" autocomplete="off" aria-label="站内搜索"><div id="q-results" class="q-results"></div></div>
+  <a class="nav-home" href="../index.html">🏠 封面与目录</a>
+  
+    <div class="nav-group">正文 · 共 11 章</div>
+    <a class="nav-item" href="b01.html">第 1 章 · 为什么你投不准</a>
+<a class="nav-item" href="b02.html">第 2 章 · 站对再投</a>
+<a class="nav-item" href="b03.html">第 3 章 · 力量从地上来</a>
+<a class="nav-item" href="b04.html">第 4 章 · 手上的事</a>
+<a class="nav-item" href="b05.html">第 5 章 · 肘、辅助手与力线</a>
+<a class="nav-item" href="b06.html">第 6 章 · 连成一条鞭子</a>
+<a class="nav-item" href="b07.html">第 7 章 · 一段式与两段式</a>
+<a class="nav-item" href="b08.html">第 8 章 · 对症下药</a>
+<a class="nav-item" href="b09.html">第 9 章 · 练什么、怎么练</a>
+<a class="nav-item" href="b10.html">第 10 章 · 用尺子看球星</a>
+<a class="nav-item" href="b11.html">第 11 章 · 真人改造实录</a>
+    
+
+    <div class="nav-group">附录</div>
+    <a class="nav-item" href="b12.html">附录A·量化数据速查</a>
+<a class="nav-item" href="b13.html">附录B·科学研究怎么说</a>
+<a class="nav-item" href="b14.html">附录C·参考文献与语料说明</a>
+    <a class="nav-item active" href="charts.html">📊 交互图表中心</a>
+  <div class="nav-foot">从脚下到手尖 · 通俗读本<br>内容源: WaveBall 语料 + 文献综述</div></nav>
+  <button class="menu-btn" onclick="toggleNav()">☰ 目录</button>
+<main class="content"><div class="crumb">附录 / 交互图表中心</div>
+<h1>📊 交互图表中心</h1><p class="muted">ECharts 已本地化，无需联网；悬浮查看数据。原始数据见 <code>charts/data/</code>。</p>
+
+    <section class="chart-card"><h2>生涯三分命中率曲线</h2><p class="muted">五人 3P% 逐赛季走势</p>
+    <iframe src="../charts/chart1_%E7%94%9F%E6%B6%AF%E4%B8%89%E5%88%86%E5%91%BD%E4%B8%AD%E7%8E%87%E6%9B%B2%E7%BA%BF.html" loading="lazy" title="生涯三分命中率曲线"></iframe></section>
+
+    <section class="chart-card"><h2>手感与射程散点</h2><p class="muted">FT% × 3P%，气泡=生涯3PM</p>
+    <iframe src="../charts/chart2_%E6%89%8B%E6%84%9F%E4%B8%8E%E5%B0%84%E7%A8%8B%E6%95%A3%E7%82%B9.html" loading="lazy" title="手感与射程散点"></iframe></section>
+
+    <section class="chart-card"><h2>生涯效率对比</h2><p class="muted">FG/3P/FT/eFG 五人对比</p>
+    <iframe src="../charts/chart3_%E7%94%9F%E6%B6%AF%E6%95%88%E7%8E%87%E5%AF%B9%E6%AF%94.html" loading="lazy" title="生涯效率对比"></iframe></section>
+
+    <section class="chart-card"><h2>巅峰赛季三分产出</h2><p class="muted">单季 3PM 最高值</p>
+    <iframe src="../charts/chart4_%E5%B7%85%E5%B3%B0%E8%B5%9B%E5%AD%A3%E4%B8%89%E5%88%86%E4%BA%A7%E5%87%BA.html" loading="lazy" title="巅峰赛季三分产出"></iframe></section></main>
+<script>
+function toggleNav(){
+  var sb = document.getElementById('sidebar');
+  sb.classList.toggle('open');
+  document.body.classList.toggle('nav-open');
+}
+(function(){
+  var inp = document.getElementById('q'); if (!inp) return;
+  var box = document.getElementById('q-results');
+  var tm = null;
+  function escx(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function run(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    if (!window.__SEARCH_INDEX__) {
+      box.innerHTML = '<div class="q-item q-muted">索引加载中…</div>'; box.style.display = 'block';
+      var s = document.createElement('script');
+      s.src = '../assets/search-index.js';
+      s.onload = function(){ run(); };
+      s.onerror = function(){ box.innerHTML = '<div class="q-item q-muted">索引加载失败</div>'; };
+      document.head.appendChild(s);
+      return;
+    }
+    var idx = window.__SEARCH_INDEX__, hits = [];
+    for (var i = 0; i < idx.length; i++) {
+      var p = idx[i];
+      var hay = (p.title + ' ' + p.desc + ' ' + p.text).toLowerCase();
+      var n = 0, at = hay.indexOf(q);
+      while (at !== -1 && n < 60) { n++; at = hay.indexOf(q, at + q.length); }
+      if (n) hits.push({ p: p, n: n });
+    }
+    hits.sort(function(a,b){ return b.n - a.n; });
+    box.innerHTML = hits.slice(0, 8).map(function(h){
+      var p = h.p, t = p.text.toLowerCase(), at2 = t.indexOf(q);
+      var snip = at2 >= 0 ? p.text.substr(Math.max(0, at2 - 18), 60) : p.desc;
+      snip = escx(snip.replace(/\s+/g, ' '));
+      return '<a class="q-item" href="' + (p.id === 'home' ? '../index.html' : p.id + '.html') + '"><b>' + escx(p.title) + '</b> <span class="q-cnt">' + h.n + '处</span><br><span class="q-snip">' + snip + '</span></a>';
+    }).join('') || '<div class="q-item q-muted">无结果</div>';
+    box.style.display = 'block';
+  }
+  inp.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(run, 180); });
+  document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('.nav-search')) { box.style.display = 'none'; } });
+})();
+</script></body></html>
