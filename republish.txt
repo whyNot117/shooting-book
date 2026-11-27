@@ -18,6 +18,17 @@ console.log('▸ 1/2 构建（在 source/投篮/网站 内执行）');
 execFileSync(process.execPath, ['build-run.txt'], { cwd: SITE, stdio: 'inherit' });
 
 console.log('\n▸ 2/2 同步构建产物到仓库根');
+
+// vendor 是手工放入的第三方库（ECharts / marked），构建脚本不产出它。
+// 源树里没有时，从仓库根兜底复制一份，避免同步 assets 时把它删掉。
+const vendorSrc = path.join(SITE, 'assets', 'vendor');
+const vendorDst = path.join(ROOT, 'assets', 'vendor');
+if (!fs.existsSync(vendorSrc) && fs.existsSync(vendorDst)) {
+  fs.mkdirSync(path.dirname(vendorSrc), { recursive: true });
+  fs.cpSync(vendorDst, vendorSrc, { recursive: true });
+  console.log('  ✓ assets/vendor（从仓库根兜底补回）');
+}
+
 for (const item of ITEMS) {
   const src = path.join(SITE, item);
   const dst = path.join(ROOT, item);

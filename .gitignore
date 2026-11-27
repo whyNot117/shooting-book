@@ -1,3 +1,10 @@
 _deploy-log.txt
 *.tmp
 .DS_Store
+
+# 源码树内的构建产物（由 build-run.txt 生成，发布副本在仓库根）
+/source/投篮/网站/index.html
+/source/投篮/网站/pages/
+/source/投篮/网站/charts/
+/source/投篮/网站/assets/style.css
+/source/投篮/网站/assets/search-index.js
