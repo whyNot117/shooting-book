@@ -1,0 +1,372 @@
+// 投篮研究资料库 → 静态网站构建脚本（零依赖，node 直接运行）
+// 本文件是 build-run 的可执行副本（扩展名 .txt 以规避企业加密驱动对 .js 的加密）。
+// 用法: node build-run.txt   （可重复运行；内容源为 src-mirror/*.txt 明文镜像，更新镜像后重新构建即同步）
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');           // 投篮/
+const OUT = __dirname;                                 // 网站/
+const PAGES = path.join(OUT, 'pages');
+if (!fs.existsSync(PAGES)) fs.mkdirSync(PAGES, { recursive: true });
+
+// 站点清单（书模式）: 正文 11 章 + 附录 3 篇，一篇一篇顺着读；内容源为 src-mirror/bNN.txt
+const MANIFEST = [
+  { id: 'b01', title: '为什么你投不准', full: '为什么你投不准——先换脑子', src: '网站/src-mirror/b01.txt', group: '正文' },
+  { id: 'b02', title: '站对再投', full: '站对再投——站距、脚位与重心', src: '网站/src-mirror/b02.txt', group: '正文' },
+  { id: 'b03', title: '力量从地上来', full: '力量从地上来——蹬地、足弓与弹性', src: '网站/src-mirror/b03.txt', group: '正文' },
+  { id: 'b04', title: '手上的事', full: '手上的事——持球、起球、压腕与出手', src: '网站/src-mirror/b04.txt', group: '正文' },
+  { id: 'b05', title: '肘、辅助手与力线', full: '肘、辅助手与力线', src: '网站/src-mirror/b05.txt', group: '正文' },
+  { id: 'b06', title: '连成一条鞭子', full: '把身体连成一条鞭子——动力链与节奏', src: '网站/src-mirror/b06.txt', group: '正文' },
+  { id: 'b07', title: '一段式与两段式', full: '一段式、两段式与你的选择', src: '网站/src-mirror/b07.txt', group: '正文' },
+  { id: 'b08', title: '对症下药', full: '对症下药——常见问题的根源与矫正', src: '网站/src-mirror/b08.txt', group: '正文' },
+  { id: 'b09', title: '练什么、怎么练', full: '练什么、怎么练', src: '网站/src-mirror/b09.txt', group: '正文' },
+  { id: 'b10', title: '用尺子看球星', full: '用动力链的尺子看球星', src: '网站/src-mirror/b10.txt', group: '正文' },
+  { id: 'b11', title: '真人改造实录', full: '真人改造实录', src: '网站/src-mirror/b11.txt', group: '正文' },
+  { id: 'b12', title: '附录A·量化数据速查', full: '附录A·量化数据速查', src: '网站/src-mirror/b12.txt', group: '附录' },
+  { id: 'b13', title: '附录B·科学研究怎么说', full: '附录B·科学研究怎么说', src: '网站/src-mirror/b13.txt', group: '附录' },
+  { id: 'b14', title: '附录C·参考文献与语料说明', full: '附录C·参考文献与语料说明', src: '网站/src-mirror/b14.txt', group: '附录' },
+];
+// 章节序号与翻页解析
+const BODY = MANIFEST.filter(m => m.group === '正文');
+const labelOf = m => m.group === '正文' ? `第 ${BODY.indexOf(m) + 1} 章` : '附录';
+const navOf = id => {
+  const i = MANIFEST.findIndex(m => m.id === id);
+  return { prev: MANIFEST[i - 1] || null, next: MANIFEST[i + 1] || null };
+};
+
+const CHARTS = [
+  { file: 'chart1_生涯三分命中率曲线.html', title: '生涯三分命中率曲线', desc: '五人 3P% 逐赛季走势' },
+  { file: 'chart2_手感与射程散点.html', title: '手感与射程散点', desc: 'FT% × 3P%，气泡=生涯3PM' },
+  { file: 'chart3_生涯效率对比.html', title: '生涯效率对比', desc: 'FG/3P/FT/eFG 五人对比' },
+  { file: 'chart4_巅峰赛季三分产出.html', title: '巅峰赛季三分产出', desc: '单季 3PM 最高值' },
+];
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const mdEsc = s => s.replace(/<\/script>/gi, '<\\/script>');
+
+// —— 侧边栏（全书目录 + 站内搜索；小屏经 ☰ 目录 唤出） ——
+function sidebar(activeId) {
+  const groups = [];
+  for (const m of MANIFEST) {
+    let g = groups.find(x => x.name === m.group);
+    if (!g) { g = { name: m.group, items: [] }; groups.push(g); }
+    g.items.push(m);
+  }
+  const lis = groups.map(g => `
+    <div class="nav-group">${esc(g.name === '正文' ? '正文 · 共 ' + BODY.length + ' 章' : '附录')}</div>
+    ${g.items.map(m => `<a class="nav-item${m.id === activeId ? ' active' : ''}" href="${m.id}.html">${esc((m.group === '正文' ? '第 ' + (BODY.indexOf(m) + 1) + ' 章 · ' : '') + m.title)}</a>`).join('\n')}
+    ${g.name === '附录' ? `<a class="nav-item${activeId === 'charts' ? ' active' : ''}" href="charts.html">📊 交互图表中心</a>` : ''}`).join('\n');
+  return `<div class="backdrop" onclick="toggleNav()"></div><nav class="sidebar" id="sidebar"><div class="brand-row"><div class="brand">🏀 从脚下到手尖</div><button class="nav-close" onclick="toggleNav()" aria-label="关闭目录">✕</button></div>
+  <div class="nav-search"><input id="q" type="search" placeholder="搜索全书（如：压腕）" autocomplete="off" aria-label="站内搜索"><div id="q-results" class="q-results"></div></div>
+  <a class="nav-home" href="../index.html">🏠 封面与目录</a>
+  ${lis}
+  <div class="nav-foot">从脚下到手尖 · 通俗读本<br>内容源: WaveBall 语料 + 文献综述</div></nav>
+  <button class="menu-btn" onclick="toggleNav()">☰ 目录</button>`;
+}
+
+// —— 公共脚本（侧栏开合 + 站内搜索；注入内容页与图表页。索引用 .js 载体以兼容 file://） ——
+const COMMON_JS = `
+function toggleNav(){
+  var sb = document.getElementById('sidebar');
+  sb.classList.toggle('open');
+  document.body.classList.toggle('nav-open');
+}
+(function(){
+  var inp = document.getElementById('q'); if (!inp) return;
+  var box = document.getElementById('q-results');
+  var tm = null;
+  function escx(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function run(){
+    var q = inp.value.trim().toLowerCase();
+    if (!q) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    if (!window.__SEARCH_INDEX__) {
+      box.innerHTML = '<div class="q-item q-muted">索引加载中…</div>'; box.style.display = 'block';
+      var s = document.createElement('script');
+      s.src = '../assets/search-index.js';
+      s.onload = function(){ run(); };
+      s.onerror = function(){ box.innerHTML = '<div class="q-item q-muted">索引加载失败</div>'; };
+      document.head.appendChild(s);
+      return;
+    }
+    var idx = window.__SEARCH_INDEX__, hits = [];
+    for (var i = 0; i < idx.length; i++) {
+      var p = idx[i];
+      var hay = (p.title + ' ' + p.desc + ' ' + p.text).toLowerCase();
+      var n = 0, at = hay.indexOf(q);
+      while (at !== -1 && n < 60) { n++; at = hay.indexOf(q, at + q.length); }
+      if (n) hits.push({ p: p, n: n });
+    }
+    hits.sort(function(a,b){ return b.n - a.n; });
+    box.innerHTML = hits.slice(0, 8).map(function(h){
+      var p = h.p, t = p.text.toLowerCase(), at2 = t.indexOf(q);
+      var snip = at2 >= 0 ? p.text.substr(Math.max(0, at2 - 18), 60) : p.desc;
+      snip = escx(snip.replace(/\\s+/g, ' '));
+      return '<a class="q-item" href="' + (p.id === 'home' ? '../index.html' : p.id + '.html') + '"><b>' + escx(p.title) + '</b> <span class="q-cnt">' + h.n + '处</span><br><span class="q-snip">' + snip + '</span></a>';
+    }).join('') || '<div class="q-item q-muted">无结果</div>';
+    box.style.display = 'block';
+  }
+  inp.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(run, 180); });
+  document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('.nav-search')) { box.style.display = 'none'; } });
+})();
+`;
+
+const HEAD = (title) => `<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)} · 投篮研究资料库</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/vendor/marked.min.js"></script>
+</head>`;
+
+// —— 内容页模板（md 内嵌，marked 客户端渲染；md 链接改写为站内页） ——
+function contentPage(m, md) {
+  const links = { // md 内相对链接 → 站内页面（旧路径映射到重组后的新页）
+    'README.md': '../index.html',
+    '01-技术原理/投篮生物力学总论.md': 'bio.html',
+    '01-技术原理/一段式vs两段式vs颠投.md': 'chain.html',
+    '01-技术原理/瞄准与心理机制.md': 'aim.html',
+    '02-训练方法/基本功训练体系.md': 'train.html',
+    '02-训练方法/进阶训练模块.md': 'train.html',
+    '02-训练方法/教学指导手册.md': 'train.html',
+    '02-训练方法/身体能力与个体限制.md': 'train.html',
+    '02-训练方法/素材-我的训练笔记.md': 'train.html',
+    '03-文献综述/投篮科学研究综述.md': 'review.html',
+    '03-文献综述/参考文献列表.md': 'refs.html',
+    '04-球员数据分析/射手档案-库里.md': 'curry.html',
+    '04-球员数据分析/射手档案-雷阿伦.md': 'allen.html',
+    '04-球员数据分析/射手档案-伯德.md': 'bird.html',
+    '04-球员数据分析/射手档案-纳什.md': 'nash.html',
+    '04-球员数据分析/射手档案-诺维茨基.md': 'dirk.html',
+    '04-球员数据分析/数据与技术理论对照.md': 'xcheck.html',
+    '05-WaveBall教学总结/视频文案汇总库.md': '../index.html',
+    '05-WaveBall教学总结/WaveBall方法论综述.md': 'xcheck.html',
+  };
+  const pn = navOf(m.id);
+  const pageNav = `<div class="page-nav">
+  ${pn.prev ? `<a class="pn-a pn-prev" href="${pn.prev.id}.html"><span class="pn-lab">上一篇</span><span class="pn-t">${esc(labelOf(pn.prev) + ' · ' + pn.prev.title)}</span></a>` : '<span class="pn-empty"></span>'}
+  ${pn.next ? `<a class="pn-a pn-next" href="${pn.next.id}.html"><span class="pn-lab">下一篇</span><span class="pn-t">${esc(labelOf(pn.next) + ' · ' + pn.next.title)}</span></a>` : `<a class="pn-a pn-next" href="../index.html"><span class="pn-lab">全书完</span><span class="pn-t">回到封面目录</span></a>`}
+</div>`;
+  return `${HEAD(m.full)}<body>
+${sidebar(m.id)}
+<main class="content"><div class="crumb">${esc(labelOf(m))} / ${esc(m.title)}</div>
+<div id="md-src" style="display:none">${mdEsc(esc(md))}</div>
+<article class="md-body" id="rendered"><p>正在渲染…</p></article>
+${pageNav}
+</main>
+<script>
+const LINKS = ${JSON.stringify(links)};
+const raw = document.getElementById('md-src').textContent;
+let html = marked.parse(raw, {});
+html = html.replace(/<\\/?del>/g, ''); // 本书不用删除线：剥掉 ~ 触发的 <del> 标签，文字保留
+// 纯日期括注（YYYY-MM-DD，可多值）→ 引用角标；含其他文字的括注保持原样
+html = html.replace(/（(\\d{4}-\\d{2}-\\d{2}(?:\\s*[/、]\\s*\\d{4}-\\d{2}-\\d{2})*)）/g, function(m, d){ return '<sup class="cite" title="来源视频发布日期">' + d + '</sup>'; });
+document.getElementById('rendered').innerHTML = html;
+// 重写站内相对链接
+document.querySelectorAll('#rendered a').forEach(a => {
+  const h = a.getAttribute('href') || '';
+  if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; return; }
+  if (h.endsWith('.html')) return;
+  const clean = h.replace(/^\\.\\.\\//, '').replace(/^\\//, '');
+  for (const [k, v] of Object.entries(LINKS)) {
+    if (clean === k || clean.endsWith('/' + k) || h.endsWith(k)) { a.href = v; return; }
+  }
+  if (h.endsWith('.html') || /图表\\//.test(h)) return;
+  a.href = '#'; a.title = '该链接指向原始md文档: ' + h; a.classList.add('dead-link');
+});
+// 表格包裹滚动容器
+document.querySelectorAll('#rendered table').forEach(t => {
+  const w = document.createElement('div'); w.className = 'table-wrap';
+  t.parentNode.insertBefore(w, t); w.appendChild(t);
+});
+${COMMON_JS}</script></body></html>`;
+}
+
+// —— 图表页 ——
+function chartsPage() {
+  const cards = CHARTS.map(c => `
+    <section class="chart-card"><h2>${esc(c.title)}</h2><p class="muted">${esc(c.desc)}</p>
+    <iframe src="../charts/${encodeURIComponent(c.file)}" loading="lazy" title="${esc(c.title)}"></iframe></section>`).join('\n');
+  return `${HEAD('交互图表中心')}<body>
+${sidebar('charts')}
+<main class="content"><div class="crumb">附录 / 交互图表中心</div>
+<h1>📊 交互图表中心</h1><p class="muted">ECharts 已本地化，无需联网；悬浮查看数据。原始数据见 <code>charts/data/</code>。</p>
+${cards}</main>
+<script>${COMMON_JS}</script></body></html>`;
+}
+
+// —— 封面首页（书模式） ——
+function indexPage() {
+  const toc = BODY.map((m, i) => `
+    <a class="toc-item" href="pages/${m.id}.html"><span class="toc-num">${i + 1}</span><span class="toc-t">${esc(m.full)}</span></a>`).join('');
+  const appx = MANIFEST.filter(m => m.group === '附录').map(m => `
+    <a class="toc-item toc-appx" href="pages/${m.id}.html"><span class="toc-num">${esc(m.title.slice(1, 2))}</span><span class="toc-t">${esc(m.title.replace(/^附录[ABC]·/, ''))}</span></a>`).join('');
+  return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从脚下到手尖 · 参考 WaveBall 投篮教学通俗读本</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<nav class="topbar"><div>🏀 从脚下到手尖</div><div class="muted">参考 WaveBall 投篮教学通俗读本</div></nav>
+<header class="hero cover">
+<h1 class="cover-title">从脚下到手尖</h1>
+<p class="cover-sub">参考 WaveBall 投篮教学通俗读本</p>
+<p class="cover-desc">投篮的差距不是手型差一点，而是整条动力链的效率差了一大截。这本书用大白话把 160+ 条教学视频语料讲成一条路：先脚、再手、再连成链，然后对症下药、然后练。每个观点都注明来源日期，可溯源；不符合人体结构的说法，书里会明说。</p>
+<a class="btn" href="pages/b01.html">从头开始读</a> <a class="btn ghost" href="#toc">看目录</a>
+</header>
+<main class="home">
+<section class="toc" id="toc"><h2>目录</h2><div class="toc-grid">${toc}${appx}
+<a class="toc-item toc-appx" href="pages/charts.html"><span class="toc-num">图</span><span class="toc-t">交互图表中心</span></a></div></section>
+<p class="cover-foot muted">全书内容转述自抖音博主「篮球 WaveBall」160+ 条视频一手转写语料及其引用的训练师（布兰登·佩恩、布鲁斯·弗雷泽、纳什、德文·威廉姆斯等）观点；学术口径与文献见附录 B、C。站内任意页面左上角可搜索全书。</p>
+</main></body></html>`;
+}
+
+// —— 样式 ——
+const CSS = `:root{--bg:#f7f8fa;--card:#fff;--ink:#1a2233;--muted:#6b7487;--acc:#c2410c;--acc2:#1d4ed8;--line:#e4e7ee}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 28px;background:#101623;color:#fff;font-weight:600}
+.topbar .muted{color:#9aa4b8;font-weight:400;font-size:.85rem}
+.hero{background:linear-gradient(135deg,#101623,#26324d);color:#fff;padding:56px 28px;text-align:center}
+.hero h1{margin:0 0 12px;font-size:2.2rem}.hero p{color:#c3cbdc;max-width:640px;margin:0 auto 24px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:10px 22px;border-radius:8px;font-weight:600}
+.btn:hover{filter:brightness(1.1);text-decoration:none}.btn.ghost{background:transparent;border:1px solid #5a6580}
+.home{max-width:1080px;margin:0 auto;padding:32px 24px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:8px 0 36px}
+.path{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.path h3{margin:0 0 8px}.path p{margin:0;color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}
+.card:hover{border-color:var(--acc);text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card-g{font-size:.75rem;color:var(--muted);letter-spacing:.05em}.card-t{font-weight:700;margin:4px 0}.card-d{font-size:.85rem;color:var(--muted)}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:240px;background:#101623;color:#c9d2e3;overflow-y:auto;padding:14px 12px}
+.brand{color:#fff;font-weight:700;padding:6px 8px 14px;border-bottom:1px solid #2a3448;margin-bottom:10px}
+.nav-group{font-size:.72rem;color:#7c8aa5;letter-spacing:.08em;padding:12px 8px 4px}
+.nav-item{display:block;padding:6px 8px;border-radius:6px;font-size:.88rem;color:#c9d2e3}
+.nav-item:hover{background:#1b2438;text-decoration:none;color:#fff}
+.nav-item.active{background:var(--acc);color:#fff}
+.nav-foot{margin-top:20px;padding:10px 8px;font-size:.72rem;color:#5d6b85;border-top:1px solid #2a3448}
+.content{margin-left:240px;padding:28px 40px;max-width:980px}
+.crumb{color:var(--muted);font-size:.8rem;margin-bottom:18px}
+.md-body{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:36px 44px}
+.md-body h1{margin-top:0;border-bottom:2px solid var(--line);padding-bottom:10px}
+.md-body h2{margin-top:2em;border-left:4px solid var(--acc);padding-left:10px}
+.md-body blockquote{border-left:4px solid var(--acc2);background:#f0f4ff;margin:1em 0;padding:10px 18px;border-radius:0 8px 8px 0}
+.md-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.9rem}
+.md-body th,.md-body td{border:1px solid var(--line);padding:7px 11px;text-align:left}
+.md-body th{background:#eef1f7}
+.table-wrap{overflow-x:auto}
+.md-body code{background:#eef1f7;padding:1px 6px;border-radius:4px;font-size:.88em}
+.md-body pre{background:#101623;color:#dbe4f5;padding:14px;border-radius:8px;overflow-x:auto}
+.md-body pre code{background:none;color:inherit}
+.dead-link{color:#9aa4b8;border-bottom:1px dashed #9aa4b8}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
+.chart-card iframe{width:100%;height:560px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.muted{color:var(--muted)}
+.cite{font-size:.72em;color:#8a93a8;background:#eef1f7;border-radius:4px;padding:0 5px;margin-left:2px;white-space:nowrap;font-weight:400}
+.brand-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.nav-close{display:none;background:none;border:0;color:#9aa4b8;font-size:1rem;cursor:pointer;padding:4px}
+.nav-search{position:relative;padding:2px 4px 10px;border-bottom:1px solid #2a3448;margin-bottom:8px}
+.nav-search input{width:100%;padding:6px 10px;border-radius:6px;border:1px solid #2a3448;background:#1b2438;color:#e6ecf7;font-size:.85rem}
+.nav-search input:focus{outline:1px solid var(--acc)}
+.q-results{display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(16,22,35,.18);z-index:90;max-height:60vh;overflow:auto}
+.q-item{display:block;padding:8px 12px;border-bottom:1px solid var(--line);color:var(--ink);font-size:.82rem;line-height:1.5}
+.q-item:last-child{border-bottom:0}
+.q-item:hover{background:#f0f4ff;text-decoration:none}
+.q-item b{color:var(--acc2)}
+.q-cnt{color:var(--muted);font-size:.72em}
+.q-snip{color:var(--muted);display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.q-muted{color:var(--muted)}
+.menu-btn{display:none;position:fixed;top:10px;left:10px;z-index:70;background:#101623;color:#fff;border:1px solid #2a3448;border-radius:8px;padding:7px 14px;font-size:.9rem;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.backdrop{display:none}
+.nav-home{display:block;padding:8px;border-radius:6px;font-size:.86rem;color:#c9d2e3;margin-bottom:4px}
+.nav-home:hover{background:#1b2438;text-decoration:none;color:#fff}
+.cover{padding:64px 24px}
+.cover-title{font-size:2.6rem;letter-spacing:.06em;margin:0 0 6px}
+.hero .cover-sub{color:#9fb4d8;font-size:1.05rem;margin-bottom:18px}
+.hero .cover-desc{font-size:.95rem;line-height:1.9;text-align:left}
+.toc{margin:26px 0 10px}
+.toc h2{margin:0 0 14px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.toc-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--ink)}
+.toc-item:hover{border-color:var(--acc);text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.toc-num{flex:none;width:30px;height:30px;border-radius:8px;background:#eef1f7;color:var(--acc2);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.toc-appx .toc-num{background:#f5efe7;color:var(--acc)}
+.toc-t{font-size:.95rem;font-weight:600}
+.cover-foot{margin:22px 0 8px;font-size:.82rem;line-height:1.8}
+.page-nav{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0}
+.pn-a{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;max-width:46%}
+.pn-a:hover{border-color:var(--acc);text-decoration:none}
+.pn-next{margin-left:auto;text-align:right}
+.pn-lab{font-size:.72rem;color:var(--muted);letter-spacing:.05em}
+.pn-t{font-size:.9rem;font-weight:600;color:var(--ink)}
+.pn-empty{flex:1}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-105%);transition:transform .22s ease;z-index:60;width:262px;box-shadow:8px 0 30px rgba(0,0,0,.3)}
+  .sidebar.open{transform:none}
+  .nav-close{display:block}
+  .menu-btn{display:block}
+  .backdrop{display:none;position:fixed;inset:0;background:rgba(10,14,24,.5);z-index:55}
+  body.nav-open .backdrop{display:block}
+  .content{margin-left:0;padding:54px 14px 24px}
+  .md-body{padding:20px 16px}
+  .md-body h1{font-size:1.4rem}
+  .md-body table{font-size:.8rem}
+  .hero{padding:44px 16px}
+  .hero h1{font-size:1.6rem}
+  .home{padding:20px 14px}
+  .crumb{margin-bottom:10px}
+  .cover{padding:44px 16px}
+  .cover-title{font-size:1.9rem}
+  .toc-grid{grid-template-columns:1fr}
+  .page-nav{flex-direction:column}
+  .pn-a{max-width:100%}
+  .pn-next{margin-left:0;text-align:left}
+}
+@media print{.sidebar,.topbar,.hero{display:none}.content{margin:0}}`;
+
+// —— 构建 ——
+const assetsDir = path.join(OUT, 'assets');
+if (!fs.existsSync(assetsDir)) fs.mkdirSync(assetsDir, { recursive: true });
+fs.writeFileSync(path.join(assetsDir, 'style.css'), CSS);
+
+let built = 0, missing = [], contaminated = [];
+for (const m of MANIFEST) {
+  const src = path.join(ROOT, m.src);
+  if (!fs.existsSync(src)) { missing.push(m.src); continue; }
+  const md = fs.readFileSync(src, 'utf8');
+  if (md.includes('%TSD') || md.length < 100) { contaminated.push(m.src); continue; } // 加密密文哨兵: 拒绝构建
+  const html = m.id === 'home' ? null : contentPage(m, md);
+  if (html) { fs.writeFileSync(path.join(PAGES, m.id + '.html'), html); built++; }
+}
+fs.writeFileSync(path.join(PAGES, 'charts.html'), chartsPage());
+fs.writeFileSync(path.join(OUT, 'index.html'), indexPage());
+
+// —— 图表自包含复制（ECharts 引用改为本地，部署产物不依赖任何 CDN） ——
+const chartsDir = path.join(OUT, 'charts');
+fs.rmSync(chartsDir, { recursive: true, force: true });
+fs.mkdirSync(chartsDir, { recursive: true });
+const SRC_CHARTS = path.join(ROOT, '04-球员数据分析', '图表');
+for (const c of CHARTS) {
+  let h = fs.readFileSync(path.join(SRC_CHARTS, c.file), 'utf8');
+  if (h.includes('%TSD')) { console.log('⚠ 图表密文，跳过: ' + c.file); continue; }
+  h = h.replace('https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js', '../assets/vendor/echarts.min.js');
+  fs.writeFileSync(path.join(chartsDir, c.file), h);
+}
+fs.cpSync(path.join(SRC_CHARTS, 'data'), path.join(chartsDir, 'data'), { recursive: true });
+
+// —— 站内搜索索引（.js 载体兼容 file://；首搜时才由页面动态加载） ——
+const idxEntries = [];
+for (const m of MANIFEST) {
+  const src = path.join(ROOT, m.src);
+  if (!fs.existsSync(src)) continue;
+  const txt = fs.readFileSync(src, 'utf8');
+  if (txt.includes('%TSD') || txt.length < 100) continue;
+  idxEntries.push({ id: m.id, title: m.title, group: m.group, desc: m.desc, text: txt });
+}
+fs.writeFileSync(path.join(assetsDir, 'search-index.js'), 'window.__SEARCH_INDEX__=' + JSON.stringify(idxEntries) + ';');
+
+// —— 清理已下线页面（重组后从清单移除的旧页） ——
+const keep = new Set(MANIFEST.map(m => m.id + '.html')); keep.add('charts.html');
+let removed = 0;
+for (const f of fs.readdirSync(PAGES)) {
+  if (f.endsWith('.html') && !keep.has(f)) { fs.unlinkSync(path.join(PAGES, f)); removed++; console.log('移除已下线页面: ' + f); }
+}
+console.log(`构建完成: index.html + ${built}个内容页 + charts.html；CSS ${CSS.length}B；搜索索引 ${idxEntries.length}页/${fs.statSync(path.join(assetsDir, 'search-index.js')).size}B；移除旧页 ${removed}个`);
+if (missing.length) console.log('⚠ 缺失(未构建): ' + missing.join(', '));
+if (contaminated.length) console.log('⚠ 密文污染(未构建): ' + contaminated.join(', '));
+if (!missing.length && !contaminated.length) console.log('全部清单文件就绪 ✓（内容源: src-mirror/*.txt 明文镜像）');

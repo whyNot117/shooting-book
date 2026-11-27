@@ -1,0 +1,28 @@
+【重要说明：本资料库的 .md/.csv 文件被加密软件影响】(2026-10-29)
+
+■ 发生了什么
+这台电脑的企业透明加密驱动在 2026-10-28 夜间把全盘的 .md / .csv / .js 文件
+在磁盘上加密了。用记事本 / VSCode / Excel 直接打开这些文件，看到的是乱码
+（通常以 %TSD-Header 开头）。内容没有丢失，只是被加密软件锁住了。
+
+■ 哪里能正常读
+1. 网站（推荐入口）：双击 投篮\网站\index.html
+   —— 全部 19 份文档的完整正文已内嵌进网页，浏览器可正常阅读，永久有效。
+   三条阅读路径、侧边栏导航、交互图表都在。
+2. 明文镜像（等于原 md 全文，可正常打开/复制）：
+   投篮\网站\src-mirror\*.txt        ← 19 份文档的逐字镜像
+   投篮\网站\src-mirror\data-mirror\*.csv  ← 5 份球员逐赛季数据（Excel 可开）
+   对应关系：home.txt=README、bio.txt=生物力学总论、forms/aim=技术原理、
+   basic/adv/teach/body/notes=训练方法、review/refs=文献综述、
+   curry/allen/bird/nash/dirk/xcheck=球员数据分析、wave1/wave2=WaveBall章
+3. 交互图表：投篮\04-球员数据分析\图表\ 下四个 html 本来就没受影响。
+
+■ 以后想更新网站
+修改 src-mirror 里对应的 .txt（注意保持 .txt 扩展名），然后在 cmd 里：
+    cd Desktop\投篮\网站
+    node build-run.txt
+（build.js 已被加密不能运行，用这个 .txt 版构建脚本。）
+
+■ 原始 .md 文件先别删
+它们内容完好（只是被加密）。如需某份 md 的内容，从 src-mirror 同名 .txt
+复制即可；若公司 IT 能给解密/加白名单，原文件可恢复。

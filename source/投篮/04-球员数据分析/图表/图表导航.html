@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三分射手生涯图表集 · 导航</title>
+<style>
+:root{--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--base:#c3c2b7;--border:rgba(11,11,11,.10);--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4}
+@media (prefers-color-scheme: dark){:root{--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--base:#383835;--border:rgba(255,255,255,.10);--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:24px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 24px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 20px 16px;color:var(--ink);transition:border-color .15s}
+.card:hover{border-color:var(--base)}
+.card .no{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-bottom:6px}
+.card h2{font-size:17px;margin:0 0 8px}
+.card p{font-size:13px;color:var(--ink2);margin:0 0 12px;line-height:1.7}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
+.chip i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.panel{margin-top:32px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 24px}
+.panel h2{font-size:16px;margin:0 0 12px}
+.panel h3{font-size:13px;color:var(--muted);margin:18px 0 6px;font-weight:600}
+.panel p, .panel li{font-size:13px;color:var(--ink2);line-height:1.8;margin:0}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.panel a{color:var(--ink2);word-break:break-all}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--page);padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>三分射手生涯图表集 · 导航</h1>
+    <p class="sub">五位 NBA 传奇射手——库里、雷·阿伦、伯德、纳什、诺维茨基——的生涯三分数据交互图表。四张图共用同一套球员配色，点击卡片进入；每张图页底部均有“查看数据表”供离线阅读。</p>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="chart1_生涯三分命中率曲线.html">
+      <div class="no">CHART 01</div>
+      <h2>生涯三分命中率曲线</h2>
+      <p>逐赛季 3P% 折线，横轴可在“年龄 / 生涯赛季序号”间切换，附 40% 精英射手参考线。看稳定性，也看巅峰高度。</p>
+      <div class="chips">
+        <span class="chip"><i style="background:var(--s1)"></i>库里</span>
+        <span class="chip"><i style="background:var(--s2)"></i>雷·阿伦</span>
+        <span class="chip"><i style="background:var(--s3)"></i>伯德</span>
+        <span class="chip"><i style="background:var(--s4)"></i>纳什</span>
+        <span class="chip"><i style="background:var(--s5)"></i>诺维茨基</span>
+      </div>
+    </a>
+    <a class="card" href="chart2_手感与射程散点.html">
+      <div class="no">CHART 02</div>
+      <h2>手感与射程散点</h2>
+      <p>生涯罚球命中率 × 三分命中率气泡图：横轴代表“手感”（罚球），纵轴代表“射程”（三分），气泡大小为生涯场均三分产量。</p>
+      <div class="chips">
+        <span class="chip"><i style="background:var(--s1)"></i>库里</span>
+        <span class="chip"><i style="background:var(--s2)"></i>雷·阿伦</span>
+        <span class="chip"><i style="background:var(--s3)"></i>伯德</span>
+        <span class="chip"><i style="background:var(--s4)"></i>纳什</span>
+        <span class="chip"><i style="background:var(--s5)"></i>诺维茨基</span>
+      </div>
+    </a>
+    <a class="card" href="chart3_生涯效率对比.html">
+      <div class="no">CHART 03</div>
+      <h2>生涯效率对比</h2>
+      <p>FG% / 3P% / FT% / eFG% 四项命中率分组柱状图，横向看单人“效率指纹”，纵向看同项五人高低。</p>
+      <div class="chips">
+        <span class="chip"><i style="background:var(--s1)"></i>库里</span>
+        <span class="chip"><i style="background:var(--s2)"></i>雷·阿伦</span>
+        <span class="chip"><i style="background:var(--s3)"></i>伯德</span>
+        <span class="chip"><i style="background:var(--s4)"></i>纳什</span>
+        <span class="chip"><i style="background:var(--s5)"></i>诺维茨基</span>
+      </div>
+    </a>
+    <a class="card" href="chart4_巅峰赛季三分产出.html">
+      <div class="no">CHART 04</div>
+      <h2>巅峰赛季三分产出</h2>
+      <p>每人单季场均三分命中之最，柱顶标注对应赛季，悬停查看该季命中率与生涯场均对比。</p>
+      <div class="chips">
+        <span class="chip"><i style="background:var(--s1)"></i>库里</span>
+        <span class="chip"><i style="background:var(--s2)"></i>雷·阿伦</span>
+        <span class="chip"><i style="background:var(--s3)"></i>伯德</span>
+        <span class="chip"><i style="background:var(--s4)"></i>纳什</span>
+        <span class="chip"><i style="background:var(--s5)"></i>诺维茨基</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="panel">
+    <h2>数据说明</h2>
+    <h3>来源</h3>
+    <p>Basketball Reference 球员页（常规赛 Per Game 表与 Career 行）：</p>
+    <ul>
+      <li>库里（Stephen Curry）：<a href="https://www.basketball-reference.com/players/c/curryst01.html">curryst01</a></li>
+      <li>雷·阿伦（Ray Allen）：<a href="https://www.basketball-reference.com/players/a/allenra02.html">allenra02</a></li>
+      <li>伯德（Larry Bird）：<a href="https://www.basketball-reference.com/players/b/birdla01.html">birdla01</a></li>
+      <li>纳什（Steve Nash）：<a href="https://www.basketball-reference.com/players/n/nashst01.html">nashst01</a></li>
+      <li>诺维茨基（Dirk Nowitzki）：<a href="https://www.basketball-reference.com/players/n/nowitdi01.html">nowitdi01</a></li>
+    </ul>
+    <h3>抓取日期</h3>
+    <p>2026-10-27（诺维茨基，CSV 由上一工作流步骤提供）；2026-10-28（库里、雷·阿伦、伯德、纳什，本步骤重新抓取并核对，与来源页 Career 行一致）。</p>
+    <h3>字段口径</h3>
+    <ul>
+      <li><code>3PM</code> 为场均三分命中数（个/场），非单季总数；</li>
+      <li><code>FG% / 3P% / FT% / eFG%</code> 为小数形式（如 .422 = 42.2%）；eFG% =（命中 + 0.5 × 三分命中）/ 出手；</li>
+      <li>命中率均含 <code>Career</code> 汇总行；伯德 1988-89 赛季未出手三分，3P% 为空。</li>
+    </ul>
+    <h3>时效性</h3>
+    <p>库里为现役球员，数据含 2025-26 赛季（抓取时该赛季已完结）；其余四人已退役，数据不再变化。</p>
+    <h3>本地文件</h3>
+    <p>逐赛季原始数据存于 <code>data/</code> 目录（每人一份 UTF-8 CSV，文件名含中英文名）：库里Stephen_Curry.csv、雷阿伦Ray_Allen.csv、伯德Larry_Bird.csv、纳什Steve_Nash.csv、诺维茨基Dirk_Nowitzki.csv。</p>
+    <h3>离线提示</h3>
+    <p>图表页通过 jsDelivr CDN 加载 ECharts 5，双击 HTML 即可在浏览器打开，但首次渲染需联网；完全离线时图表区会显示提示，页面内“查看数据表”不依赖网络仍可阅读。</p>
+  </div>
+</div>
+</body>
+</html>
