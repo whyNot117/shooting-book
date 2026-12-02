@@ -11,20 +11,27 @@ if (!fs.existsSync(PAGES)) fs.mkdirSync(PAGES, { recursive: true });
 
 // 站点清单（书模式）: 正文 11 章 + 附录 3 篇，一篇一篇顺着读；内容源为 src-mirror/bNN.txt
 const MANIFEST = [
-  { id: 'b01', title: '为什么你投不准', full: '为什么你投不准——先换脑子', src: '网站/src-mirror/b01.txt', group: '正文' },
-  { id: 'b02', title: '站对再投', full: '站对再投——站距、脚位与重心', src: '网站/src-mirror/b02.txt', group: '正文' },
-  { id: 'b03', title: '力量从地上来', full: '力量从地上来——蹬地、足弓与弹性', src: '网站/src-mirror/b03.txt', group: '正文' },
-  { id: 'b04', title: '手上的事', full: '手上的事——持球、起球、压腕与出手', src: '网站/src-mirror/b04.txt', group: '正文' },
-  { id: 'b05', title: '肘、辅助手与力线', full: '肘、辅助手与力线', src: '网站/src-mirror/b05.txt', group: '正文' },
-  { id: 'b06', title: '连成一条鞭子', full: '把身体连成一条鞭子——动力链与节奏', src: '网站/src-mirror/b06.txt', group: '正文' },
-  { id: 'b07', title: '一段式与两段式', full: '一段式、两段式与你的选择', src: '网站/src-mirror/b07.txt', group: '正文' },
-  { id: 'b08', title: '对症下药', full: '对症下药——常见问题的根源与矫正', src: '网站/src-mirror/b08.txt', group: '正文' },
-  { id: 'b09', title: '练什么、怎么练', full: '练什么、怎么练', src: '网站/src-mirror/b09.txt', group: '正文' },
-  { id: 'b10', title: '用尺子看球星', full: '用动力链的尺子看球星', src: '网站/src-mirror/b10.txt', group: '正文' },
-  { id: 'b11', title: '真人改造实录', full: '真人改造实录', src: '网站/src-mirror/b11.txt', group: '正文' },
-  { id: 'b12', title: '附录A·量化数据速查', full: '附录A·量化数据速查', src: '网站/src-mirror/b12.txt', group: '附录' },
-  { id: 'b13', title: '附录B·科学研究怎么说', full: '附录B·科学研究怎么说', src: '网站/src-mirror/b13.txt', group: '附录' },
-  { id: 'b14', title: '附录C·参考文献与语料说明', full: '附录C·参考文献与语料说明', src: '网站/src-mirror/b14.txt', group: '附录' },
+  { id: 'b01', title: '投不准的根源', full: '投不准的根源：手部细节与整条动力链的时序', src: '网站/src-mirror/b01.txt', group: '正文', toc: '准备与力学基础' },
+  { id: 'b02', title: '站距、脚位与重心', full: '站距、脚位与重心：出手前的力学准备', src: '网站/src-mirror/b02.txt', group: '正文', toc: '准备与力学基础' },
+  { id: 'b03', title: '力量的来源', full: '力量的来源：蹬地、足弓与弹性储能', src: '网站/src-mirror/b03.txt', group: '正文', toc: '准备与力学基础' },
+  { id: 'b04', title: '上肢末端的任务', full: '持球、起球、压腕与出手：上肢末端的任务', src: '网站/src-mirror/b04.txt', group: '正文', toc: '上肢与动力链' },
+  { id: 'b05', title: '肘、辅助手与力线', full: '肘、辅助手与力线：发射参数的设定', src: '网站/src-mirror/b05.txt', group: '正文', toc: '上肢与动力链' },
+  { id: 'b06', title: '动力链与节奏', full: '动力链与节奏：自下而上的时序传递', src: '网站/src-mirror/b06.txt', group: '正文', toc: '上肢与动力链' },
+  { id: 'b07', title: '一段式与两段式', full: '一段式、两段式与你的选择：出手方式的证据基础', src: '网站/src-mirror/b07.txt', group: '正文', toc: '技术选择与诊断' },
+  { id: 'b08', title: '对症下药', full: '常见问题的根源与矫正：症状与机制', src: '网站/src-mirror/b08.txt', group: '正文', toc: '技术选择与诊断' },
+  { id: 'b09', title: '练什么、怎么练', full: '练什么、怎么练：练习排程与反馈的证据', src: '网站/src-mirror/b09.txt', group: '正文', toc: '训练与实证检验' },
+  { id: 'b10', title: '用尺子看球星', full: '用动力链的尺子看球星：职业数据的检验', src: '网站/src-mirror/b10.txt', group: '正文', toc: '训练与实证检验' },
+  { id: 'b11', title: '真人改造实录', full: '真人改造实录：个体化训练方案的成效评估', src: '网站/src-mirror/b11.txt', group: '正文', toc: '训练与实证检验' },
+  { id: 'b12', title: '附录A·量化数据速查', full: '附录A·量化数据速查', src: '网站/src-mirror/b12.txt', group: '附录', toc: '证据与数据' },
+  { id: 'b13', title: '附录B·证据分级与研究方法', full: '附录B·证据分级与研究方法', src: '网站/src-mirror/b13.txt', group: '附录', toc: '证据与数据' },
+  { id: 'b14', title: '附录C·参考文献与语料来源', full: '附录C·参考文献与语料来源', src: '网站/src-mirror/b14.txt', group: '附录', toc: '证据与数据' },
+];
+const TOC_GROUPS = [
+  { name: '准备与力学基础', desc: '出手之前：站位、重心、蹬地与弹性储能' },
+  { name: '上肢与动力链', desc: '末端任务与自下而上的时序传递' },
+  { name: '技术选择与诊断', desc: '出手方式的证据基础与常见问题的机制' },
+  { name: '训练与实证检验', desc: '练习排程、反馈、职业数据与干预成效' },
+  { name: '证据与数据', desc: '量化速查、证据分级方法与参考文献总表' }
 ];
 // 章节序号与翻页解析
 const BODY = MANIFEST.filter(m => m.group === '正文');
@@ -60,7 +67,7 @@ function sidebar(activeId) {
   <div class="nav-search"><input id="q" type="search" placeholder="搜索全书（如：压腕）" autocomplete="off" aria-label="站内搜索"><div id="q-results" class="q-results"></div></div>
   <a class="nav-home" href="../index.html">🏠 封面与目录</a>
   ${lis}
-  <div class="nav-foot">从脚下到手尖 · 通俗读本<br>内容源: WaveBall 语料 + 文献综述</div></nav>
+<div class="nav-foot">从脚下到手尖<br>文献综合 · 证据分级</div></nav>
   <button class="menu-btn" onclick="toggleNav()">☰ 目录</button>`;
 }
 
@@ -195,23 +202,35 @@ ${cards}</main>
 
 // —— 封面首页（书模式） ——
 function indexPage() {
-  const toc = BODY.map((m, i) => `
-    <a class="toc-item" href="pages/${m.id}.html"><span class="toc-num">${i + 1}</span><span class="toc-t">${esc(m.full)}</span></a>`).join('');
-  const appx = MANIFEST.filter(m => m.group === '附录').map(m => `
-    <a class="toc-item toc-appx" href="pages/${m.id}.html"><span class="toc-num">${esc(m.title.slice(1, 2))}</span><span class="toc-t">${esc(m.title.replace(/^附录[ABC]·/, ''))}</span></a>`).join('');
+  const toc = TOC_GROUPS.map((g, gi) => {
+    const links = MANIFEST.filter(m => m.toc === g.name).map(m => {
+      const num = m.group === '附录' ? '录' + (m.title.match(/附录([ABC])/) || [, ''])[1] : String(BODY.indexOf(m) + 1);
+      const cls = m.group === '附录' ? 'toc-item toc-appx' : 'toc-item';
+      return `
+    <a class="${cls}" href="pages/${m.id}.html"><span class="toc-num">${num}</span><span class="toc-t">${esc(m.full)}</span></a>`;
+    }).join('');
+    const charts = g.name === '证据与数据' ? `
+    <a class="toc-item toc-appx" href="pages/charts.html"><span class="toc-num">图</span><span class="toc-t">交互图表中心</span></a>` : '';
+    return `
+  <div class="toc-group">
+  <div class="toc-group-h"><span class="toc-group-n">${String.fromCharCode(65 + gi)}</span><span class="toc-group-t">${esc(g.name)}</span></div>
+  <div class="toc-group-d">${esc(g.desc)}</div>
+  <div class="toc-grid">${links}${charts}
+  </div>
+</div>`;
+  }).join('');
   return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>从脚下到手尖 · 参考 WaveBall 投篮教学通俗读本</title><link rel="stylesheet" href="assets/style.css"></head><body>
-<nav class="topbar"><div>🏀 从脚下到手尖</div><div class="muted">参考 WaveBall 投篮教学通俗读本</div></nav>
+<title>从脚下到手尖 · 投篮技术的力学、视觉与训练原理</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<nav class="topbar"><div>🏀 从脚下到手尖</div><div class="muted">投篮技术的力学、视觉与训练原理</div></nav>
 <header class="hero cover">
 <h1 class="cover-title">从脚下到手尖</h1>
-<p class="cover-sub">参考 WaveBall 投篮教学通俗读本</p>
-<p class="cover-desc">投篮的差距不是手型差一点，而是整条动力链的效率差了一大截。这本书用大白话把 160+ 条教学视频语料讲成一条路：先脚、再手、再连成链，然后对症下药、然后练。每个观点都注明来源日期，可溯源；不符合人体结构的说法，书里会明说。</p>
+<p class="cover-sub">投篮技术的力学、视觉与训练原理</p>
+<p class="cover-desc">这是一份关于投篮技术的文献综述与证据分级报告。全书把公开教学语料与同行评审文献放在同一套评级框架下并置考察：每一条技术主张都标注来源与证据等级，教学经验与实验室结论分级表述而不相互混同，已知冲突数据与尚无对照实验的证据缺口被显式声明而非抹平。全书共 14 篇（正文 11 章 + 附录 3 篇），每篇开篇给出研究问题、数据与证据来源、主要发现、证据等级与适用边界五个字段；正文 11 章涵盖出手参数、动力链时序、视觉与注意、练习排程、疲劳与个体差异五大主题，配套 4 张交互图表与五名射手的逐赛季量化数据。2026-11-27 起补充检索新增 113 条同行评审文献（编号 200–312，见附录 C），全部标注核验状态。</p>
 <a class="btn" href="pages/b01.html">从头开始读</a> <a class="btn ghost" href="#toc">看目录</a>
 </header>
 <main class="home">
-<section class="toc" id="toc"><h2>目录</h2><div class="toc-grid">${toc}${appx}
-<a class="toc-item toc-appx" href="pages/charts.html"><span class="toc-num">图</span><span class="toc-t">交互图表中心</span></a></div></section>
-<p class="cover-foot muted">全书内容转述自抖音博主「篮球 WaveBall」160+ 条视频一手转写语料及其引用的训练师（布兰登·佩恩、布鲁斯·弗雷泽、纳什、德文·威廉姆斯等）观点；学术口径与文献见附录 B、C。站内任意页面左上角可搜索全书。</p>
+<section class="toc" id="toc"><h2>目录</h2>${toc}</section>
+<p class="cover-foot muted">资料来源之一：公开教学视频语料（抖音账号 waveball，202 条作品，2019-09 至 2026-10；资料库整理出 192 份按日期命名的摘要文件，其中约 160 条含有效技术内容，另有 9 份原始逐字稿）。该语料中的观点归属该作者及其引用的训练师（布兰登·佩恩、布鲁斯·弗雷泽、纳什、德文·威廉姆斯等）。文献与数据来源：以 Google Scholar、PubMed 为主的学术检索，检索截止 2026 年 10 月；球员数据以 Basketball-Reference 等公开数据页为准，清单见附录 B、C。材料性质：全书内容系对上述公开材料的转述与整理，并非原作者或相关训练师的官方发布物。引用前请回访原始页面核对题名、作者与数据，并优先采用已取回全文或经二次核验的条目（参考文献总表附五级核验标记）。站内各内容页左上角提供全书检索。</p>
 </main></body></html>`;
 }
 
@@ -287,6 +306,11 @@ a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
 .toc-num{flex:none;width:30px;height:30px;border-radius:8px;background:#eef1f7;color:var(--acc2);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
 .toc-appx .toc-num{background:#f5efe7;color:var(--acc)}
 .toc-t{font-size:.95rem;font-weight:600}
+.toc-group{margin:0 0 26px}
+.toc-group-h{display:flex;align-items:baseline;gap:10px;margin:0 0 2px}
+.toc-group-n{font-size:.78rem;letter-spacing:.16em;color:var(--acc);font-weight:700;min-width:22px}
+.toc-group-t{font-size:1.02rem;font-weight:700;color:var(--ink)}
+.toc-group-d{font-size:.84rem;color:var(--muted);margin:0 0 10px;line-height:1.7}
 .cover-foot{margin:22px 0 8px;font-size:.82rem;line-height:1.8}
 .page-nav{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0}
 .pn-a{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;max-width:46%}
