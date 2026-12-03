@@ -38,8 +38,7 @@ for (const item of ITEMS) {
   console.log(`  ✓ ${item}`);
 }
 
-console.log('\n完成。接下来执行：');
-console.log('  git add -A');
+console.log('\n完成。接下来执行（天锐绿盾环境下不要用 git add，请直接提交索引中已暂存的内容）：');
 console.log('  git commit -m "更新内容"');
 console.log('  git push');
 console.log('（push 后 GitHub Pages 会自动重建，网址不变）');

@@ -25,7 +25,7 @@
     <div class="nav-group">附录</div>
     <a class="nav-item" href="b12.html">附录A·量化数据速查</a>
 <a class="nav-item" href="b13.html">附录B·证据分级与研究方法</a>
-<a class="nav-item" href="b14.html">附录C·参考文献与语料来源</a>
+<a class="nav-item" href="b14.html">附录C·文献总表与语料来源</a>
     <a class="nav-item" href="charts.html">📊 交互图表中心</a>
 <div class="nav-foot">从脚下到手尖<br>文献综合 · 证据分级</div></nav>
   <button class="menu-btn" onclick="toggleNav()">☰ 目录</button>
@@ -130,7 +130,7 @@
 
 ## 来源与归属
 
-本章关于站姿标准（踝、膝、髋三关节对齐，重心落在支撑基底之内，站距不过宽不过窄）、三种站距流派与出手方式的配对、脚尖朝向的正对与侧身两条路径及 20 到 30 度夹角、屈髋优先的蓄力原则与两种错误屈髋、髋后置的检查要点、以及伸髋在蹬地伸展中的关键地位，均来自公开教学语料。该语料的归属为布兰登·佩恩，以及其中被引用的训练师与球员：纳什、科比、库里、安东尼、汤普森、佩奇·布克斯等。本章不对这些经验性主张作独立效度判定，仅按其原始表述记录并标注证据层级；其中人名与球员示例仅出现在本节，正文一律以类别化措辞表述。
+本章关于站姿标准（踝、膝、髋三关节对齐，重心落在支撑基底之内，站距不过宽不过窄）、三种站距流派与出手方式的配对、脚尖朝向的正对与侧身两条路径及 20 到 30 度夹角、屈髋优先的蓄力原则与两种错误屈髋、髋后置的检查要点、以及伸髋在蹬地伸展中的关键地位，均来自公开教学语料。该语料的归属为该语料的作者，以及其中被引用的训练师与球员。本章不对这些经验性主张作独立效度判定，仅按其原始表述记录并标注证据层级；相关人物示例仅出现在本节，正文一律以类别化措辞表述。
 
 本章新增引用的文献为：Boonsom 等（2024，实验研究（对照干预），编号 207）、Krawczyk-Suszek 等（2022，随机对照试验，编号 208）、Zacharakis 等（2020，实验研究，编号 209）、Luo 等（2025，实验研究，编号 210）、Sutriawan 等（2025，测量研究，编号 211）。上述文献的效应量、百分比与站距等数值均按原文转写，核验标记为 ★★ / ★ / ☆ 者依原有级别标注，未作升级。
 
@@ -143,7 +143,7 @@
 </div>
 </main>
 <script>
-const LINKS = {"README.md":"../index.html","01-技术原理/投篮生物力学总论.md":"bio.html","01-技术原理/一段式vs两段式vs颠投.md":"chain.html","01-技术原理/瞄准与心理机制.md":"aim.html","02-训练方法/基本功训练体系.md":"train.html","02-训练方法/进阶训练模块.md":"train.html","02-训练方法/教学指导手册.md":"train.html","02-训练方法/身体能力与个体限制.md":"train.html","02-训练方法/素材-我的训练笔记.md":"train.html","03-文献综述/投篮科学研究综述.md":"review.html","03-文献综述/参考文献列表.md":"refs.html","04-球员数据分析/射手档案-库里.md":"curry.html","04-球员数据分析/射手档案-雷阿伦.md":"allen.html","04-球员数据分析/射手档案-伯德.md":"bird.html","04-球员数据分析/射手档案-纳什.md":"nash.html","04-球员数据分析/射手档案-诺维茨基.md":"dirk.html","04-球员数据分析/数据与技术理论对照.md":"xcheck.html","05-WaveBall教学总结/视频文案汇总库.md":"../index.html","05-WaveBall教学总结/WaveBall方法论综述.md":"xcheck.html"};
+const LINKS = {"README.md":"../index.html","01-技术原理/投篮生物力学总论.md":"bio.html","01-技术原理/一段式vs两段式vs颠投.md":"chain.html","01-技术原理/瞄准与心理机制.md":"aim.html","02-训练方法/基本功训练体系.md":"train.html","02-训练方法/进阶训练模块.md":"train.html","02-训练方法/教学指导手册.md":"train.html","02-训练方法/身体能力与个体限制.md":"train.html","02-训练方法/素材-我的训练笔记.md":"train.html","03-文献综述/投篮科学研究综述.md":"review.html","03-文献综述/文献列表.md":"refs.html","04-球员数据分析/射手档案-库里.md":"curry.html","04-球员数据分析/射手档案-雷阿伦.md":"allen.html","04-球员数据分析/射手档案-伯德.md":"bird.html","04-球员数据分析/射手档案-纳什.md":"nash.html","04-球员数据分析/射手档案-诺维茨基.md":"dirk.html","04-球员数据分析/数据与技术理论对照.md":"xcheck.html","05-教学语料总结/视频文案汇总库.md":"../index.html","05-教学语料总结/教学语料方法论综述.md":"xcheck.html"};
 const raw = document.getElementById('md-src').textContent;
 let html = marked.parse(raw, {});
 html = html.replace(/<\/?del>/g, ''); // 本书不用删除线：剥掉 ~ 触发的 <del> 标签，文字保留

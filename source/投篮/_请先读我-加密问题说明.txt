@@ -14,7 +14,7 @@
    投篮\网站\src-mirror\data-mirror\*.csv  ← 5 份球员逐赛季数据（Excel 可开）
    对应关系：home.txt=README、bio.txt=生物力学总论、forms/aim=技术原理、
    basic/adv/teach/body/notes=训练方法、review/refs=文献综述、
-   curry/allen/bird/nash/dirk/xcheck=球员数据分析、wave1/wave2=WaveBall章
+   curry/allen/bird/nash/dirk/xcheck=球员数据分析、part1/part2=教学语料章
 3. 交互图表：投篮\04-球员数据分析\图表\ 下四个 html 本来就没受影响。
 
 ■ 以后想更新网站

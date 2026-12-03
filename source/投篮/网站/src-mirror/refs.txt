@@ -1,16 +1,16 @@
-# 参考文献列表
+# 文献列表
 
 > 【汇编说明】本列表由"投篮"研究资料库的多智能体研究工作流**自动汇编**，是资料库各章节全部引用来源的总表。去重与分组规则见第2节，每条目末尾的核验标记（★★/★/☆/△/✗）标明其证据强度，**其中仅 ★★ 级条目经过二次独立核验**。学术引用前请务必点开原文核对题名、作者与数据；仅凭DOI入口或搜索快照（☆/△）确认的条目尤其需要回访原页面。
 
 > 【摘要】本文件回答三个问题：资料库的每个论断出自哪里、来源可靠到什么程度、读者如何按编号回查原文。工作流共汇集99条原始检索线索，按URL去重后整理为92条（91条外部来源+1条工作流内部记录），分四组呈现：学术文献49条、数据来源12条、视频与新媒体25条、其他网络资料6条，并为每条标注五级核验状态。核心结论：本库的技术主干有同行评审文献与20余条可免费取回的开放获取全文支撑；新媒体内容近半仅有搜索快照，引用时必须区分获取方式；表中另存录3类命名陷阱与2处已作废结论，用于防止后续引用出错。
 
-**关键词**：参考文献；投篮生物力学；证据分级；开放获取；检索核验；WaveBall
+**关键词**：参考文献；投篮生物力学；证据分级；开放获取；检索核验；公开教学账号
 
 ---
 
 ## 1 引言
 
-投篮是"民间经验"与"实验室科学"交织最深的运动技能之一：同一个"出手要柔"，一边是B站教学视频[62][75]与论坛争论[76][78]，另一边是《Sports Biomechanics》的同行评审综述[16]。要让一套资料库配得上"科研感"三个字，光有结论不够，还必须让**每个论断可追溯、可复核、可推翻**——这正是本表的用途。
+投篮是"民间经验"与"实验室科学"交织最深的运动技能之一：同一个"出手要柔"，一边是视频平台教学视频[62][75]与论坛争论[76][78]，另一边是《Sports Biomechanics》的同行评审综述[16]。要让一套资料库配得上"科研感"三个字，光有结论不够，还必须让**每个论断可追溯、可复核、可推翻**——这正是本表的用途。
 
 本文件服务三类读者（也是资料库设定的三重用途）：
 
@@ -41,7 +41,7 @@
 |---|---|---|
 | 一、学术文献（期刊论文/会议） | [1]–[49] | 49 |
 | 二、数据来源（Basketball Reference 等） | [50]–[61] | 12 |
-| 三、视频与新媒体（WaveBall 等视频/页面） | [62]–[86] | 25 |
+| 三、视频与新媒体（公开教学账号等视频/页面） | [62]–[86] | 25 |
 | 四、其他网络资料（含1条内部记录） | [87]–[92] | 6 |
 
 7组被合并的重复URL：
@@ -53,7 +53,7 @@
 | Brancazio (1981) DOI页 | [1] | 两次独立列出 |
 | Cabarkapa et al. (2023) PMC页 | [19] | 两次标题标注不同（"Kinematic differences…"与"系统综述"） |
 | bilibili.com/video/BV1NV4y127jb | [62] | "入口视频页"+"杨皓喆投篮深度解析" |
-| space.bilibili.com/335564074 | [63] | "UP主空间"+"B站主页" |
+| space.bilibili.com/335564074 | [63] | "UP主空间"+"视频平台主页" |
 | bilibili.com/video/BV1Yq4y1Q7Ah | [66] | "搜索结果页"+"布克视频渲染失败" |
 
 ### 2.2 核验等级定义
@@ -66,11 +66,11 @@
 | **△** | 仅搜索快照：标题、日期或简介来自搜索结果转述，未取回原页面 | 只可作线索，不可作事实出处 |
 | **✗** | 抓取失败、未命中或结论已撤回 | 仅作检索过程记录，禁止引用 |
 
-经**二次核验（★★）**的条目共2条：[62]（B站入口视频，两次真实抓取一致）与[78]（虎扑筋膜争论帖，两次独立搜索快照交叉验证）。另有[51]（同名陷阱页）与[50]（正主数据页）构成一组"对照核验"，可视为配对确认。
+经**二次核验（★★）**的条目共2条：[62]（视频平台入口视频，两次真实抓取一致）与[78]（虎扑筋膜争论帖，两次独立搜索快照交叉验证）。另有[51]（同名陷阱页）与[50]（正主数据页）构成一组"对照核验"，可视为配对确认。
 
 ### 2.3 检索工具与已知限制（据工作流内部记录[92]）
 
-WebFetch对 bilibili.com、voice.hupu.com、threads.com 一律报"Unable to verify if domain is safe to fetch"（企业域名策略），相关页面改用webReader完成；抖音主页返回未登录外壳，无法抓取视频列表（[70]）；B站主页为JS渲染的**SPA**（单页应用，页面内容由浏览器脚本动态生成，抓取器只能拿到空壳），简介取自搜索快照（[63]）；微信公众号/小程序方向未检索到可验证的WaveBall官方账号（shotnba.com为第三方投篮教学站）；知乎方向无可抓取专帖；微博"0.33秒/投篮精英化"说法仅见于搜索结果转述，未获得原帖URL，故未收录。
+WebFetch对 bilibili.com、voice.hupu.com、threads.com 一律报"Unable to verify if domain is safe to fetch"（企业域名策略），相关页面改用webReader完成；短视频平台主页返回未登录外壳，无法抓取视频列表（[70]）；视频平台主页为JS渲染的**SPA**（单页应用，页面内容由浏览器脚本动态生成，抓取器只能拿到空壳），简介取自搜索快照（[63]）；微信公众号/小程序方向未检索到可验证的公开教学账号官方账号（shotnba.com为第三方投篮教学站）；知乎方向无可抓取专帖；微博"0.33秒/投篮精英化"说法仅见于搜索结果转述，未获得原帖URL，故未收录。
 
 ## 3 分类总表
 
@@ -152,38 +152,38 @@ WebFetch对 bilibili.com、voice.hupu.com、threads.com 一律报"Unable to veri
 60. Noah Basketball / HuffPost. Science of Swish: Coaches, Players Search 'Perfect' Shot [行业数据·商业追踪系统，非同行评审] ★. <https://www.noahbasketball.com/noah-news/huffingtonpostcom-science-of-swish-coaches-players-search-perfect-shot>
 61. Noah Basketball. Results（45°入射角/11英寸入筐深度训练口径） [行业数据·商业口径，非同行评审] ★. <https://www.noahbasketball.com/results-old-off>
 
-### 3.3 三、视频与新媒体（WaveBall 等视频/页面）· 25条
+### 3.3 三、视频与新媒体（公开教学账号等视频/页面）· 25条
 
-**WaveBall官方及主页类**
+**公开教学账号官方及主页类**
 
-62. 篮球风云WaveBall（B站）. 高度流畅的一段式！杨皓喆投篮深度解析 [B站视频] ★★（两次独立真实抓取结果一致）. <https://www.bilibili.com/video/BV1NV4y127jb>
-63. 篮球WaveBall. B站个人空间（mid=335564074；页面标题"篮球WaveBall"；抓取被验证码拦截、投稿列表为SPA空壳，简介"深耕投篮教学与研究…6年矫正案例4千+"取自搜索快照） [UP主主页] △. <https://space.bilibili.com/335564074>
+62. 公开教学账号（视频平台）. 高度流畅的一段式！杨皓喆投篮深度解析 [视频平台视频] ★★（两次独立真实抓取结果一致）. <https://www.bilibili.com/video/BV1NV4y127jb>
+63. 公开教学账号. 视频平台个人空间（mid=335564074；页面标题"公开教学账号"；抓取被验证码拦截、投稿列表为SPA空壳，简介"深耕投篮教学与研究…6年矫正案例4千+"取自搜索快照） [UP主主页] △. <https://space.bilibili.com/335564074>
 64. 同上空间的投稿列表页（"纳什投篮为何如此神准"等两次检索均未命中，未收录对应视频） [检索未命中记录] ✗. <https://space.bilibili.com/335564074/video>
 65. bilibili系列推荐API（一次真实调用成功；返回被截断约28条，总数410；upMid标注不一致且存在一处bvid-标题冲突，仅采信与搜索交叉印证的6条） [API接口] △. <https://api.bilibili.com/x/series/recArchivesByKeywords?mid=335564074&keywords=&ps=30>
-66. bilibili视频BV1Yq4y1Q7Ah（搜索快照给出10个视频标题+URL线索；单视频页多次真实抓取均-500限流，"德文·布克投篮的6个深层细节"一条webReader渲染仅返回"-"，未收录任何正文） [B站视频·混合记录] △/✗. <https://www.bilibili.com/video/BV1Yq4y1Q7Ah>
+66. bilibili视频BV1Yq4y1Q7Ah（搜索快照给出10个视频标题+URL线索；单视频页多次真实抓取均-500限流，"德文·布克投篮的6个深层细节"一条webReader渲染仅返回"-"，未收录任何正文） [视频平台视频·混合记录] △/✗. <https://www.bilibili.com/video/BV1Yq4y1Q7Ah>
 67. bilibili view API（BV1Yq4y1Q7Ah；对话末尾两段"view API返回"含aid 687813415、owner mid=335564074，不可信，相关归属结论已撤回） [API接口·失败与撤回记录] ✗. <https://api.bilibili.com/x/web-interface/view?bvid=BV1Yq4y1Q7Ah>
 68. bilibili空间mid=694608624（两次真实调用均-500网络错误；对话中曾出现的该mid全部"抓取结果"系伪造，已作废） [失败记录] ✗. <https://space.bilibili.com/694608624>
-69. 篮球WaveBall相关B站视频线索（BV16u411e7Bn，2022-04；同批确认BV1YTFLeWE6b、BV1cNmgB2EhN孟铎测评等） [搜索快照] △. <https://www.bilibili.com/video/BV16u411e7Bn>
-70. 篮球WaveBall. 抖音主页（webReader返回未登录外壳，无法抓取视频列表；bio取自搜索快照） [抖音主页] △. <https://m.douyin.com/share/user/MS4wLjABAAAAt5TumWfhHwGqpg6Cg73S_wnlmFtgK3k40iz5G2SucQ0>
-71. 篮球WaveBall. 抖音视频：揭露颠投的真相！你的投篮是颠投还是跳投？（未直接抓取；标题/日期/标签/播放数据取自搜索快照） [抖音视频] △. <https://www.douyin.com/video/7077019377517759748>
-72. B站转载. 揭露颠投的真相 [B站视频·搜索快照] △. <https://www.bilibili.com/video/BV1kb4y1p7vn>
+69. 公开教学账号相关视频平台视频线索（BV16u411e7Bn，2022-04；同批确认BV1YTFLeWE6b、BV1cNmgB2EhN孟铎测评等） [搜索快照] △. <https://www.bilibili.com/video/BV16u411e7Bn>
+70. 公开教学账号. 短视频平台主页（webReader返回未登录外壳，无法抓取视频列表；bio取自搜索快照） [短视频平台主页] △. <https://m.douyin.com/share/user/MS4wLjABAAAAt5TumWfhHwGqpg6Cg73S_wnlmFtgK3k40iz5G2SucQ0>
+71. 公开教学账号. 短视频平台视频：揭露颠投的真相！你的投篮是颠投还是跳投？（未直接抓取；标题/日期/标签/播放数据取自搜索快照） [短视频平台视频] △. <https://www.douyin.com/video/7077019377517759748>
+72. 视频平台转载. 揭露颠投的真相 [视频平台视频·搜索快照] △. <https://www.bilibili.com/video/BV1kb4y1p7vn>
 73. 微博文（快照）："库里的投篮并不是颠投，而是起跳高度较低的跳投"（未直抓，观点引自搜索快照） [微博] △. <https://www.sina.cn/media/7310544001>
-74. 篮球风云WaveBall. YouTube频道（搜索确认存在） [YouTube频道] ☆. <https://www.youtube.com/channel/UCf3JT06LnXRlAs0iW2ffaOQ>
+74. 公开教学账号. YouTube频道（搜索确认存在） [YouTube频道] ☆. <https://www.youtube.com/channel/UCf3JT06LnXRlAs0iW2ffaOQ>
 
 **抓取成功的具体视频与社区讨论**
 
-75. Coach Fui. 回应某博主质疑！"压弹"用筋膜弹性投篮 [B站视频] ★. <https://www.bilibili.com/video/BV12G411A7jE>
+75. Coach Fui. 回应某创作者质疑！"压弹"用筋膜弹性投篮 [视频平台视频] ★. <https://www.bilibili.com/video/BV12G411A7jE>
 76. 虎扑网友. 张宇辰开始改投篮了（全帖抓取成功） [论坛帖] ★. <https://bbs.hupu.com/63102792.html>
 77. 虎扑voice. 张宇辰投篮调整引热议（抓取成功） [论坛帖] ★. <https://voice.hupu.com/bbs/57967971>
 78. 虎扑网友. 筋膜理论争论帖（webReader直接抓取返回-500；内容经两次独立搜索快照交叉验证后收录） [论坛帖] ★★. <https://m.hupu.com/bbs/56235463.html>
 79. 虎扑网友. 用一波物理力学分析coach fui投篮教学（相关争论帖） [论坛帖·搜索快照] △. <https://m.hupu.com/bbs/32171508.html>
-80. 篮球WaveBall. 如何消除重心前倾？解锁轻松远投（含主页简介原文） [B站视频] ★. <https://www.bilibili.com/video/BV1YTFLeWE6b>
-81. 篮球WaveBall. 关于转腕投篮，关于降低上肢发力点（含关联视频目录） [B站视频] ★. <https://www.bilibili.com/video/BV1Xa4y117k2>
-82. 篮球WaveBall. 杜兰特教你解决投篮发力脱节！ [B站视频] ★. <https://www.bilibili.com/video/BV1cA411L7yT>
-83. 篮球WaveBall. 如何利用弹性发力！放松与紧张的关系 [B站视频] ★. <https://www.bilibili.com/video/BV1XT411S7jq>
-84. 第三方UP主. 一段式投篮最好的持球方式是侧腕（抓取成功；非WaveBall内容） [B站视频] ★. <https://www.bilibili.com/video/BV1nm4y1N7mz>
-85. 第三方UP主. 侧腕起球可以让投篮流畅性达到最佳状态（抓取成功；非WaveBall内容） [B站视频] ★. <https://www.bilibili.com/video/BV1BfkSB5E6H>
-86. Shoot 360 Taipei相关Threads帖（抓取成功，但未见WaveBall相关正文；此前把"沉球/投篮专项训练"讨论归到该帖无法证实，归因未采信） [Threads帖] ★（内容）/归因未采信. <https://www.threads.com/@curry30moments/post/DVDlVfoEzdg>
+80. 公开教学账号. 如何消除重心前倾？解锁轻松远投（含主页简介原文） [视频平台视频] ★. <https://www.bilibili.com/video/BV1YTFLeWE6b>
+81. 公开教学账号. 关于转腕投篮，关于降低上肢发力点（含关联视频目录） [视频平台视频] ★. <https://www.bilibili.com/video/BV1Xa4y117k2>
+82. 公开教学账号. 杜兰特教你解决投篮发力脱节！ [视频平台视频] ★. <https://www.bilibili.com/video/BV1cA411L7yT>
+83. 公开教学账号. 如何利用弹性发力！放松与紧张的关系 [视频平台视频] ★. <https://www.bilibili.com/video/BV1XT411S7jq>
+84. 第三方UP主. 一段式投篮最好的持球方式是侧腕（抓取成功；非公开教学账号内容） [视频平台视频] ★. <https://www.bilibili.com/video/BV1nm4y1N7mz>
+85. 第三方UP主. 侧腕起球可以让投篮流畅性达到最佳状态（抓取成功；非公开教学账号内容） [视频平台视频] ★. <https://www.bilibili.com/video/BV1BfkSB5E6H>
+86. Shoot 360 Taipei相关Threads帖（抓取成功，但未见公开教学账号相关正文；此前把"沉球/投篮专项训练"讨论归到该帖无法证实，归因未采信） [Threads帖] ★（内容）/归因未采信. <https://www.threads.com/@curry30moments/post/DVDlVfoEzdg>
 
 ### 3.4 四、其他网络资料 · 6条
 
@@ -192,7 +192,7 @@ WebFetch对 bilibili.com、voice.hupu.com、threads.com 一律报"Unable to veri
 89. ESPN (2021). How Stephen Curry loves to shoot 3s（2021-12-13，库里逼近/超越Allen纪录背景报道） [新闻专题] ☆. <https://www.espn.com/nba/story/_/id/32860274/how-stephen-curry-loves-shoot-threes>
 90. Breakthrough Basketball. 投篮出手速度与两段式分析（检索日志注：文中称Allen为"最明显的两段式案例"且出手速度在被测者中第二快；页面经搜索摘要获取，**未取回全文**） [教学网站] △. <https://www.breakthroughbasketball.com/fundamentals/melissa-dixon>
 91. HoopsKing. Ray Allen Basketball Shooting Secrets（肘部位于球正下方对准篮筐等动作要点） [教学网站] ☆. <https://hoopsking.com/blogs>
-92. 研究工作流（内部记录）. 抓取失败说明汇总（WebFetch域策略、抖音登录墙、公众号/知乎/微博方向检索结论等，要点已并入本文§2.3） [检索方法记录，非公开URL；原始标注：about:fetch-failures].
+92. 研究工作流（内部记录）. 抓取失败说明汇总（WebFetch域策略、短视频平台登录墙、公众号/知乎/微博方向检索结论等，要点已并入本文§2.3） [检索方法记录，非公开URL；原始标注：about:fetch-failures].
 
 ## 4 多入口对照与陷阱速查
 
@@ -215,7 +215,7 @@ WebFetch对 bilibili.com、voice.hupu.com、threads.com 一律报"Unable to veri
 | 陷阱类型 | 涉及条目 | 处理结果 |
 |---|---|---|
 | Basketball-Reference同名球员 | [50] allenra02=Ray Allen；[51] allenra01=Randy Allen | 数据只用[50]，[51]仅作核验记录 |
-| B站mid混淆 | [63] mid=335564074（篮球WaveBall）；[68] mid=694608624 | [68]的全部"抓取结果"系伪造，作废 |
+| 视频平台mid混淆 | [63] mid=335564074（公开教学账号）；[68] mid=694608624 | [68]的全部"抓取结果"系伪造，作废 |
 | API返回不可信 | [67] view API（aid 687813415） | 归属结论已撤回 |
 | 标注冲突 | [65] API中一处bvid-标题冲突 | 仅采信与搜索交叉印证的6条 |
 | 归因错误 | [86] Threads帖 | "沉球训练"讨论归因未采信 |
@@ -234,9 +234,9 @@ WebFetch对 bilibili.com、voice.hupu.com、threads.com 一律报"Unable to veri
 ## 结论与启示
 
 1. **证据分层是这套资料库的地基。** 92条来源中同行评审学术文献占49条，其中20余条（PMC、JSSM、Frontiers、PeerJ、MDPI及各类开放PDF）可免费取回全文——个人训练与青少年教学完全可以直接站在一手研究上，而不必只依赖二手短视频转述。
-2. **"抓到"不等于"可靠"。** 新媒体与社区来源25条中，仅[62][78]两条经二次核验，近半数只是搜索快照（△）。引用任何一句"WaveBall说过"之前，先看核验标记：★/★★可作为出处，△只能当线索，✗连线索都不算。
+2. **"抓到"不等于"可靠"。** 新媒体与社区来源25条中，仅[62][78]两条经二次核验，近半数只是搜索快照（△）。引用任何一句"该公开教学账号说过"之前，先看核验标记：★/★★可作为出处，△只能当线索，✗连线索都不算。
 3. **知道"什么不可信"与知道"什么可信"同样重要。** 本表特意保留了陷阱页[51]、伪造作废记录[68]、撤回记录[67]与归因存疑[86]——它们是这套资料库的"免疫记忆"，防止后续章节或读者二次引用时踩坑。
-4. **命名陷阱真实存在且代价高昂。** allenra01与allenra02一字母之差是两个人；两个B站mid、一处bvid-标题冲突，都可能让自动化检索张冠李戴。任何数据引用都应保留可回查的URL（本表即是）。
+4. **命名陷阱真实存在且代价高昂。** allenra01与allenra02一字母之差是两个人；两个视频平台mid、一处bvid-标题冲突，都可能让自动化检索张冠李戴。任何数据引用都应保留可回查的URL（本表即是）。
 5. **可追溯性本身就是"科研感"。** 摘要、编号引用、核验等级、失败记录、多入口对照——这套做法搬进自己的训练笔记同样成立：记录每次投篮训练的数据来源与条件，你就能像复核文献一样复核自己的进步。
 
 ---
@@ -250,5 +250,5 @@ WebFetch对 bilibili.com、voice.hupu.com、threads.com 一律报"Unable to veri
 - [基本功训练体系](../02-训练方法/基本功训练体系.md) / [进阶训练模块](../02-训练方法/进阶训练模块.md) —— 使用运动学习组[34]–[49]与疲劳组[28]–[33]
 - [教学指导手册](../02-训练方法/教学指导手册.md) —— 使用[12][16]等教学要点文献
 - [射手档案-库里](../04-球员数据分析/射手档案-库里.md) · [射手档案-雷阿伦](../04-球员数据分析/射手档案-雷阿伦.md) · [射手档案-伯德](../04-球员数据分析/射手档案-伯德.md) · [射手档案-纳什](../04-球员数据分析/射手档案-纳什.md) · [射手档案-诺维茨基](../04-球员数据分析/射手档案-诺维茨基.md) / [数据与技术理论对照](../04-球员数据分析/数据与技术理论对照.md) —— 主要使用数据组[50]–[61]
-- [视频文案汇总库](../05-WaveBall教学总结/视频文案汇总库.md) / [WaveBall方法论综述](../05-WaveBall教学总结/WaveBall方法论综述.md) —— 主要使用视频与新媒体组[62]–[86]
+- [视频文案汇总库](../05-教学语料总结/视频文案汇总库.md) / [教学语料方法论综述](../05-教学语料总结/教学语料方法论综述.md) —— 主要使用视频与新媒体组[62]–[86]
 - [总览导航 README](../README.md)
